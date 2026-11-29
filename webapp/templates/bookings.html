@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Записи — СЕРВИС{% endblock %}
+{% block topbar_title %}📅 Записи{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">📅 Записи</h1>
+    <a href="/core-orders" class="btn-secondary">📦 Core-заказы</a>
+</div>
+
+<form method="get" action="/bookings" class="filters cardish">
+    <div class="filter-row">
+        <label>Дата с <input type="date" name="date_from" value="{{ filters.date_from }}" class="filter-input"></label>
+        <label>Дата по <input type="date" name="date_to" value="{{ filters.date_to }}" class="filter-input"></label>
+        <label>Статус
+            <select name="status" class="filter-input">
+                <option value="">Все</option>
+                <option value="confirmed" {% if filters.status == "confirmed" %}selected{% endif %}>⏳ Ожидает</option>
+                <option value="approved" {% if filters.status == "approved" %}selected{% endif %}>✅ Подтверждена</option>
+                <option value="in_progress" {% if filters.status == "in_progress" %}selected{% endif %}>🛠 В работе</option>
+                <option value="completed" {% if filters.status == "completed" %}selected{% endif %}>🏁 Завершена</option>
+                <option value="cancelled" {% if filters.status == "cancelled" %}selected{% endif %}>❌ Отменена</option>
+            </select>
+        </label>
+        <label>Мастер
+            <select name="master_id" class="filter-input">
+                <option value="">Все</option>
+                {% for m in masters %}
+                <option value="{{ m.user_id }}" {% if filters.master_id == m.user_id|string %}selected{% endif %}>{{ m.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Поиск <input type="text" name="search" value="{{ filters.search }}" placeholder="Имя / телефон / №" class="filter-input"></label>
+        <button type="submit" class="btn-primary">Применить</button>
+        <a href="/bookings" class="btn-secondary">Сбросить</a>
+    </div>
+</form>
+
+<p class="results-info">Найдено: <b>{{ total }}</b> записей · страница {{ page }} из {{ pages }}</p>
+
+{% if items %}
+<div class="table-wrap">
+<table class="table nice-table">
+    <thead>
+        <tr>
+            <th>#</th><th>Дата</th><th>Время</th><th>Клиент</th><th>Телефон</th><th>Услуга</th><th>Мастер</th><th>Статус</th><th>Работы</th><th>Запчасти</th><th>Итого</th><th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in items %}
+        {% set ps = (b.price_service or 0) %}
+        {% set pp = (b.price_parts or 0) %}
+        {% set total_sum = ps + pp %}
+        <tr class="clickable-row" onclick="if(!event.target.closest('a,button')) window.location='/bookings/{{ b.id }}'">
+            <td><a href="/bookings/{{ b.id }}" class="link-strong">#{{ b.id }}</a></td>
+            <td>{{ b.booking_date }}</td>
+            <td>{{ b.booking_time }}</td>
+            <td><a href="/bookings/{{ b.id }}" class="link-strong">{{ b.full_name }}</a></td>
+            <td>{{ b.phone }}</td>
+            <td>{{ b.service_type }}</td>
+            <td>{{ b.master_name or "—" }}</td>
+            <td>
+                {% if b.status == "confirmed" %}<span class="badge badge-yellow">⏳ Ожидает</span>
+                {% elif b.status == "approved" %}<span class="badge badge-green">✅ Подтв.</span>
+                {% elif b.status == "in_progress" %}<span class="badge badge-blue">🛠 Работа</span>
+                {% elif b.status == "completed" %}<span class="badge badge-gray">🏁 Завершена</span>
+                {% elif b.status == "cancelled" %}<span class="badge badge-red">❌ Отменена</span>
+                {% else %}{{ b.status }}{% endif %}
+                {% if b.status == "completed" and total_sum == 0 and user.role in ("owner","manager") %}
+                <div style="margin-top:4px;"><span class="badge badge-yellow">💰 нет цен</span></div>
+                {% endif %}
+            </td>
+            <td>{{ ps }} ₽</td>
+            <td>{{ pp }} ₽</td>
+            <td><b>{% if total_sum %}{{ total_sum }} ₽{% else %}—{% endif %}</b></td>
+            <td class="actions">
+                {% if user.role == 'master' %}
+                    {% if b.status in ('confirmed','approved') %}
+                    <a href="/bookings/{{ b.id }}/action/start" class="btn-primary btn-sm" title="Начать работу">▶️ В работу</a>
+                    {% elif b.status == 'in_progress' %}
+                    <a href="/bookings/{{ b.id }}/action/complete" class="btn-primary btn-sm" title="Завершить">🏁 Завершить</a>
+                    {% else %}
+                    <a href="/bookings/{{ b.id }}" class="btn-secondary btn-sm" title="Открыть">👁 Данные</a>
+                    {% endif %}
+                {% else %}
+                <a href="/bookings/{{ b.id }}" class="btn-secondary btn-sm" title="Открыть данные">👁 Данные</a>
+                {% endif %}
+                {% if user.role != 'elena' %}
+                <a href="/bookings/{{ b.id }}/edit" class="btn-primary btn-sm" title="Редактировать">✏️ Правка</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% if pages > 1 %}
+<div class="pagination">
+    {% if page > 1 %}<a href="?{{ query_string }}page={{ page - 1 }}" class="btn-secondary">◀️ Назад</a>{% endif %}
+    <span>Стр. {{ page }} / {{ pages }}</span>
+    {% if page < pages %}<a href="?{{ query_string }}page={{ page + 1 }}" class="btn-secondary">Далее ▶️</a>{% endif %}
+</div>
+{% endif %}
+{% else %}
+<div class="empty-state"><p>Записей не найдено по выбранным фильтрам.</p></div>
+{% endif %}
+
+{% endblock %}

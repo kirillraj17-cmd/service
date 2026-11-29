@@ -1,0 +1,173 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Дашборд — СЕРВИС{% endblock %}
+{% block topbar_title %}Дашборд{% endblock %}
+
+{% block content %}
+
+{% if access_error %}
+<div class="alert alert-error">Недостаточно прав для этого раздела</div>
+{% endif %}
+
+{% if no_master_link %}
+<div class="attention-block">
+    <ul class="attention-list">
+        <li><b>Ваш аккаунт мастера не привязан к user_id в MAX.</b></li>
+        <li>Обратитесь к владельцу, чтобы он привязал ваш логин к ID мастера.</li>
+    </ul>
+</div>
+{% endif %}
+
+<div class="page-header">
+    <h1 class="page-title">Обзор сервиса</h1>
+</div>
+
+<!-- KPI: записи -->
+<div class="cards-grid">
+    <a href="/bookings?status=" class="card card-blue" style="text-decoration:none;color:inherit;display:block;">
+        <div class="card-label">Сегодня</div>
+        <div class="card-value">{{ data.today }}</div>
+        <div class="card-sub">записей на сегодня</div>
+    </a>
+    <a href="/bookings?status=confirmed" class="card card-yellow" style="text-decoration:none;color:inherit;display:block;">
+        <div class="card-label">Ожидают</div>
+        <div class="card-value">{{ data.pending }}</div>
+        <div class="card-sub">подтверждения</div>
+    </a>
+    <a href="/bookings?status=in_progress" class="card card-green" style="text-decoration:none;color:inherit;display:block;">
+        <div class="card-label">В работе</div>
+        <div class="card-value">{{ data.in_progress }}</div>
+        <div class="card-sub">активных записей</div>
+    </a>
+</div>
+
+<!-- KPI: деньги -->
+<div class="cards-grid">
+    <a href="/dashboard/revenue?period=day" class="card card-revenue" style="text-decoration:none;color:inherit;display:block;">
+        <div class="card-label">Сегодня</div>
+        <div class="card-value">{{ data.rev_today }} <span class="unit">{{ data.currency }}</span></div>
+        <div class="card-sub">{{ data.rev_today_count }} завершённых</div>
+    </a>
+    <a href="/dashboard/revenue?period=month" class="card card-revenue" style="text-decoration:none;color:inherit;display:block;">
+        <div class="card-label">За месяц</div>
+        <div class="card-value">{{ data.rev_month }} <span class="unit">{{ data.currency }}</span></div>
+        <div class="card-sub">{{ data.rev_month_count }} завершённых</div>
+    </a>
+    <a href="/dashboard/revenue?period=year" class="card card-revenue" style="text-decoration:none;color:inherit;display:block;">
+        <div class="card-label">За год</div>
+        <div class="card-value">{{ data.rev_year }} <span class="unit">{{ data.currency }}</span></div>
+        <div class="card-sub">{{ data.rev_year_count }} завершённых</div>
+    </a>
+</div>
+
+<!-- Attention -->
+{% if data.attention.no_master or data.attention.no_price %}
+<div class="attention-block">
+    <h2 class="section-title" style="color:#78350f;">Требуют внимания</h2>
+    <ul class="attention-list">
+        {% if data.attention.no_master %}
+        <li>Завтра без мастера: <b>{{ data.attention.no_master }}</b></li>
+        {% endif %}
+        {% if data.attention.no_price %}
+        <li>Завершены без цены: <b>{{ data.attention.no_price }}</b></li>
+        {% endif %}
+    </ul>
+</div>
+{% endif %}
+
+<!-- Chart -->
+<div class="chart-block">
+    <h2 class="section-title">Выручка за 30 дней</h2>
+    <div class="chart-wrap">
+        <svg viewBox="0 0 900 200" class="chart-svg" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#6366f1" stop-opacity="1"/>
+                    <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.7"/>
+                </linearGradient>
+            </defs>
+            {% set max_rev = data.chart | map(attribute='revenue') | max %}
+            {% if max_rev == 0 %}{% set max_rev = 1 %}{% endif %}
+            {% for point in data.chart %}
+                {% set x = loop.index0 * 30 %}
+                {% set h = (point.revenue / max_rev * 180) | int %}
+                <rect x="{{ x + 2 }}" y="{{ 190 - h }}" width="26" height="{{ h }}"
+                      rx="3" fill="url(#chartGrad)">
+                    <title>{{ point.date }}: {{ point.revenue }} {{ data.currency }} ({{ point.count }})</title>
+                </rect>
+            {% endfor %}
+            <line x1="0" y1="190" x2="900" y2="190" stroke="#e5e9f0" stroke-width="1"/>
+        </svg>
+    </div>
+    <div class="chart-labels">
+        {% for point in data.chart %}
+            {% if loop.index0 % 5 == 0 %}
+                <span class="chart-label">{{ point.short }}</span>
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Today bookings -->
+{% if data.today_bookings %}
+<div class="chart-block">
+    <h2 class="section-title">Ближайшие записи на сегодня</h2>
+    <div class="table-wrap" style="box-shadow:none;margin:0;">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Время</th>
+                    <th>Клиент</th>
+                    <th>Телефон</th>
+                    <th>Услуга</th>
+                    <th>Статус</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in data.today_bookings %}
+                <tr>
+                    <td><b>{{ b.booking_time }}</b></td>
+                    <td>{{ b.full_name }}</td>
+                    <td>{{ b.phone }}</td>
+                    <td>{{ b.service_type }}</td>
+                    <td>
+                        {% if b.status == 'confirmed' %}<span class="badge badge-yellow">Ожидает</span>
+                        {% elif b.status == 'approved' %}<span class="badge badge-green">Подтверждена</span>
+                        {% elif b.status == 'in_progress' %}<span class="badge badge-blue">В работе</span>
+                        {% else %}<span class="badge badge-gray">{{ b.status }}</span>{% endif %}
+                    </td>
+                    <td><a href="/bookings/{{ b.id }}" class="btn-icon" title="Открыть">Открыть</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<!-- Masters mini -->
+{% if data.masters_performance %}
+<div class="chart-block">
+    <h2 class="section-title">Мастера (30 дней)</h2>
+    <div class="table-wrap" style="box-shadow:none;margin:0;">
+        <table class="table">
+            <thead><tr><th>#</th><th>Мастер</th><th>Завершено</th><th>Выручка</th><th>Ср. чек</th><th>Загрузка</th></tr></thead>
+            <tbody>
+                {% for m in data.masters_performance %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td><a href="/dashboard/master/{{ m.user_id }}?period=month" style="text-decoration:none;color:var(--accent);font-weight:600;">{{ m.name }}</a></td>
+                    <td>{{ m.completed_cnt }} / {{ m.total_cnt }}</td>
+                    <td><b>{{ m.revenue }} {{ data.currency }}</b></td>
+                    <td>{{ m.avg_check }} {{ data.currency }}</td>
+                    <td>{{ m.utilization }}%</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Core-заказы — СЕРВИС{% endblock %}
+{% block topbar_title %}📦 Core-заказы{% endblock %}
+
+{% block content %}
+
+{% if request.query_params.success %}
+<div class="alert alert-success">✅ Операция выполнена: {{ request.query_params.success }}</div>
+{% endif %}
+{% if request.query_params.error %}
+<div class="alert alert-error">❌ Ошибка: {{ request.query_params.error }}</div>
+{% endif %}
+
+<div class="page-header">
+    <h1 class="page-title">📦 Core-заказы</h1>
+    <a href="/dashboard" class="btn-secondary">◀️ В дашборд</a>
+</div>
+
+<!-- Фильтры -->
+<form method="get" action="/core-orders" class="filters">
+    <div class="filter-row">
+        <label>Поиск
+            <input type="text" name="search" value="{{ search }}"
+                   placeholder="Номер, услуга, клиент, телефон..." class="filter-input" style="min-width: 280px;">
+        </label>
+        <label>Статус
+            <select name="status" class="filter-input">
+                <option value="">Все статусы</option>
+                {% for s, c in status_counts.items() %}
+                <option value="{{ s }}" {% if s == status %}selected{% endif %}>{{ s }} ({{ c }})</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>С даты
+            <input type="date" name="date_from" value="{{ date_from }}" class="filter-input">
+        </label>
+        <label>По дату
+            <input type="date" name="date_to" value="{{ date_to }}" class="filter-input">
+        </label>
+        <button type="submit" class="btn-primary">Найти</button>
+        <a href="{{ reset_link }}" class="btn-secondary">Сбросить</a>
+    </div>
+</form>
+
+<p class="results-info">
+    Найдено: <b>{{ total }}</b> заказов. Страница {{ page }} из {{ pages }}.
+</p>
+
+{% if items %}
+<div class="table-wrap">
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Номер</th>
+            <th>Статус</th>
+            <th>Клиент / Телефон</th>
+            <th>Услуга</th>
+            <th>Запланировано</th>
+            <th>Сумма / Долг</th>
+            <th>Создан</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for o in items %}
+        <tr>
+            <td>#{{ o.id }}</td>
+            <td>{% if o.number %}<code>{{ o.number }}</code>{% else %}—{% endif %}
+                <div style="font-size:11px;color:var(--text-soft);">booking: {{ o.booking_id or "—" }}</div>
+            </td>
+            <td>
+                {% if o.status == 'draft' %}<span class="badge badge-gray">📝 Черновик</span>
+                {% elif o.status == 'confirmed' %}<span class="badge badge-yellow">⏳ Подтв.</span>
+                {% elif o.status == 'approved' %}<span class="badge badge-green">✅ Подтв.</span>
+                {% elif o.status == 'in_progress' %}<span class="badge badge-blue">🛠 В работе</span>
+                {% elif o.status == 'completed' %}<span class="badge badge-gray">🏁 Завершён</span>
+                {% elif o.status == 'cancelled' %}<span class="badge badge-red">❌ Отменён</span>
+                {% else %}<span class="badge badge-gray">{{ o.status }}</span>{% endif %}
+            </td>
+            <td>
+                <b>{{ o.client_name or "—" }}</b>
+                <div style="font-size:12px;color:var(--text-muted);">{{ o.client_phone or "—" }}</div>
+            </td>
+            <td>{{ o.service_type or "—" }}</td>
+            <td>{{ (o.scheduled_at or "—").replace("T", " ") }}</td>
+            <td>
+                <b>{{ "%.2f"|format(o.total_amount or 0) }} {{ o.currency or "₽" }}</b>
+                {% if o.debt_amount and o.debt_amount > 0 %}
+                <div style="color:var(--rose);font-size:12px;">долг: {{ "%.0f"|format(o.debt_amount) }}</div>
+                {% endif %}
+            </td>
+            <td style="font-size:12px;color:var(--text-muted);">{{ (o.created_at or "—").replace("T", " ")[:16] }}</td>
+            <td>
+                <a href="/core-orders/{{ o.id }}" class="btn-icon" title="Открыть">📋</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% if pages > 1 %}
+<div class="pagination">
+    {% if page > 1 %}
+    <a href="?{{ query_string }}page={{ page - 1 }}" class="btn-secondary">◀️ Назад</a>
+    {% endif %}
+    <span>Стр. {{ page }} / {{ pages }}</span>
+    {% if page < pages %}
+    <a href="?{{ query_string }}page={{ page + 1 }}" class="btn-secondary">Далее ▶️</a>
+    {% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<div class="empty-state">
+    <p>Core-заказы не найдены.</p>
+</div>
+{% endif %}
+
+{% endblock %}

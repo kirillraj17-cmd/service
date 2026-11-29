@@ -1,0 +1,122 @@
+﻿{% extends "base.html" %}
+
+{% block title %}{{ client.full_name }} — СЕРВИС{% endblock %}
+{% block topbar_title %}Клиент{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">👤 {{ client.full_name }}</h1>
+        <p class="page-subtitle">{{ client.phone }}{% if client.vehicle_type %} · {{ client.vehicle_type }}{% endif %}</p>
+    </div>
+    <a href="/clients" class="btn-secondary">◀️ К клиентам</a>
+</div>
+
+{% if success %}<div class="alert alert-success">✅ Изменения сохранены</div>{% endif %}
+{% if error %}<div class="alert alert-error">❌ {{ error }}</div>{% endif %}
+
+<div class="cards-grid" style="margin-bottom:18px;">
+    <div class="card card-blue"><div class="card-label">📋 Всего записей</div><div class="card-value">{{ bookings_count }}</div></div>
+    <div class="card card-green"><div class="card-label">🏁 Завершено</div><div class="card-value">{{ completed_count }}</div></div>
+    <div class="card card-revenue"><div class="card-label">💰 Общая выручка</div><div class="card-value">{{ total_revenue }} <span class="unit">₽</span></div></div>
+</div>
+
+<form method="post" action="/clients/{{ client.phone }}" class="edit-form">
+    <div class="form-section">
+        <h2 class="section-title">📝 Данные клиента</h2>
+        <div class="form-grid">
+            <label class="form-group">ФИО <input type="text" name="full_name" value="{{ client.full_name or '' }}" class="form-input" required></label>
+            <label class="form-group">Телефон <input type="text" name="phone" value="{{ client.phone or '' }}" class="form-input" required></label>
+            <label class="form-group">Основная техника <input type="text" name="vehicle_type" value="{{ client.vehicle_type or '' }}" class="form-input" placeholder="Квадроцикл"></label>
+            <label class="form-group">Предпочитаемая техника <input type="text" name="preferred_vehicle" value="{{ client.preferred_vehicle or '' }}" class="form-input" placeholder="CFMOTO 500"></label>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">💾 Сохранить</button>
+            <a href="/clients/{{ client.phone }}/deleteBookings" class="btn-secondary" onclick="return confirm('Удалить все записи клиента? Сам клиент останется.')">🗑 Удалить записи</a>
+            <a href="/clients/{{ client.phone }}/delete" class="btn-danger" onclick="return confirm('Удалить клиента и все его записи?')">❌ Удалить клиента</a>
+        </div>
+    </div>
+</form>
+
+<div class="form-section">
+    <h2 class="section-title">📅 История записей ({{ bookings_count }})</h2>
+    {% if bookings %}
+    <div class="booking-history">
+        {% for b in bookings %}
+        {% set t = (b.price_service or 0) + (b.price_parts or 0) %}
+        <div class="booking-card">
+            <div class="booking-card-head">
+                <div>
+                    <a href="/bookings/{{ b.id }}" class="link-strong" style="font-size:16px;">Запись #{{ b.id }}</a>
+                    <span class="muted" style="margin-left:8px;">{{ b.booking_date }} {{ b.booking_time }}</span>
+                    <div class="muted" style="margin-top:4px;">{{ b.service_type or "—" }} · {{ b.vehicle_type or "—" }}{% if b.vehicle_model %} ({{ b.vehicle_model }}){% endif %}{% if b.master_name %} · мастер: {{ b.master_name }}{% endif %}</div>
+                </div>
+                <div style="text-align:right;">
+                    <div>
+                        {% if b.status == "confirmed" %}<span class="badge badge-yellow">⏳ Ожидает</span>
+                        {% elif b.status == "approved" %}<span class="badge badge-green">✅ Подтверждена</span>
+                        {% elif b.status == "in_progress" %}<span class="badge badge-blue">🛠 В работе</span>
+                        {% elif b.status == "completed" %}<span class="badge badge-gray">🏁 Завершена</span>
+                        {% elif b.status == "cancelled" %}<span class="badge badge-red">❌ Отменена</span>
+                        {% else %}<span class="badge">{{ b.status }}</span>{% endif %}
+                    </div>
+                    <div style="margin-top:6px;font-size:15px;"><b>{% if t %}{{ t }} ₽{% else %}—{% endif %}</b></div>
+                    <div class="muted" style="font-size:12px;">работы {{ b.price_service or 0 }} ₽ · запчасти {{ b.price_parts or 0 }} ₽</div>
+                </div>
+            </div>
+
+            <div class="booking-card-body">
+                <div class="booking-subblock">
+                    <div class="subblock-title">🛠 Работы</div>
+                    {% if b.work_items %}
+                    <table class="table mini-table">
+                        <thead><tr><th>Работа</th><th style="width:140px;">Стоимость</th></tr></thead>
+                        <tbody>
+                            {% for w in b.work_items %}
+                            <tr><td>{{ w.name }}</td><td>{{ w.price or 0 }} ₽</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% elif b.work_done and b.work_done != '-' %}
+                    <div class="muted">{{ b.work_done }}</div>
+                    {% else %}
+                    <div class="muted">—</div>
+                    {% endif %}
+                </div>
+                <div class="booking-subblock">
+                    <div class="subblock-title">🔩 Запчасти</div>
+                    {% if b.part_line_items %}
+                    <table class="table mini-table">
+                        <thead><tr><th>Артикул</th><th>Название</th><th>Кол-во</th><th>Цена</th><th>Сумма</th></tr></thead>
+                        <tbody>
+                            {% for p in b.part_line_items %}
+                            <tr>
+                                <td><code>{{ p.article }}</code></td>
+                                <td>{{ p.name or "—" }}</td>
+                                <td>{{ p.qty or 1 }}</td>
+                                <td>{{ p.price or 0 }} ₽</td>
+                                <td><b>{{ (p.price or 0) * (p.qty or 1) }} ₽</b></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% elif b.parts_used and b.parts_used != '-' %}
+                    <div class="muted">{{ b.parts_used }}</div>
+                    {% else %}
+                    <div class="muted">—</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="booking-card-actions">
+                <a href="/bookings/{{ b.id }}" class="btn-secondary btn-sm">👁 Просмотр</a>
+                {% if user.role != 'elena' %}<a href="/bookings/{{ b.id }}/edit" class="btn-primary btn-sm">✏️ Редактировать / цены</a>{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">У клиента пока нет записей.</p>
+    {% endif %}
+</div>
+{% endblock %}

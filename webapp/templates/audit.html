@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Логи действий — СЕРВИС{% endblock %}
+
+{% block content %}
+<h1 class="page-title">📜 Логи действий</h1>
+
+<form method="get" action="/audit" class="filters">
+    <div class="filter-row">
+        <label>Пользователь
+            <select name="username" class="filter-input">
+                <option value="">Все</option>
+                {% for un in usernames %}
+                <option value="{{ un }}" {% if filters.username == un %}selected{% endif %}>{{ un }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Действие
+            <select name="action" class="filter-input">
+                <option value="">Все</option>
+                {% for a in actions %}
+                <option value="{{ a }}" {% if filters.action == a %}selected{% endif %}>{{ a }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>С даты
+            <input type="date" name="date_from" value="{{ filters.date_from }}" class="filter-input">
+        </label>
+        <label>По дату
+            <input type="date" name="date_to" value="{{ filters.date_to }}" class="filter-input">
+        </label>
+        <button type="submit" class="btn-primary">Фильтр</button>
+        <a href="/audit" class="btn-secondary">Сбросить</a>
+    </div>
+</form>
+
+<p class="results-info">
+    Найдено: <b>{{ total }}</b> записей. Страница {{ page }} / {{ pages }}.
+</p>
+
+{% if items %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Дата</th>
+            <th>Пользователь</th>
+            <th>Роль</th>
+            <th>Действие</th>
+            <th>Объект</th>
+            <th>Детали</th>
+            <th>IP</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in items %}
+        <tr>
+            <td>{{ a.created_at[:19].replace("T", " ") if a.created_at else "—" }}</td>
+            <td>{{ a.username or "—" }}</td>
+            <td>
+                {% if a.role == "owner" %}👑
+                {% elif a.role == "manager" %}🧰
+                {% elif a.role == "master" %}🔧
+                {% else %}—{% endif %}
+            </td>
+            <td><code>{{ a.action }}</code></td>
+            <td>{% if a.target_type %}{{ a.target_type }} #{{ a.target_id }}{% else %}—{% endif %}</td>
+            <td>{{ (a.details or "")[:80] }}</td>
+            <td>{{ a.ip or "—" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if pages > 1 %}
+<div class="pagination">
+    {% if page > 1 %}
+    <a href="?{{ query_string }}page={{ page - 1 }}" class="btn-secondary">◀️ Назад</a>
+    {% endif %}
+    <span>Стр. {{ page }} / {{ pages }}</span>
+    {% if page < pages %}
+    <a href="?{{ query_string }}page={{ page + 1 }}" class="btn-secondary">Далее ▶️</a>
+    {% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<div class="empty-state"><p>Логов нет.</p></div>
+{% endif %}
+
+{% endblock %}

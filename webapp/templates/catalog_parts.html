@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Запчасти — СЕРВИС{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">📚 Каталог запчастей</h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="/catalog/parts/new" class="btn-primary">➕ Добавить запчасть</a>
+        <a href="/catalog/works" class="btn-secondary">🛠 К работам</a>
+    </div>
+</div>
+
+<form method="get" action="/catalog/parts" class="filters">
+    <div class="filter-row">
+        <label>Поиск
+            <input type="text" name="search" value="{{ filters.search }}"
+                   placeholder="Артикул / название" class="filter-input" style="min-width: 250px;">
+        </label>
+        <label>Модель
+            <select name="model" class="filter-input">
+                <option value="">Все</option>
+                {% for m in models %}
+                <option value="{{ m }}" {% if filters.model == m %}selected{% endif %}>{{ m }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Сортировка
+            <select name="sort" class="filter-input">
+                <option value="name" {% if filters.sort == "name" %}selected{% endif %}>По названию</option>
+                <option value="price_asc" {% if filters.sort == "price_asc" %}selected{% endif %}>Цена ↑</option>
+                <option value="price_desc" {% if filters.sort == "price_desc" %}selected{% endif %}>Цена ↓</option>
+                <option value="stock" {% if filters.sort == "stock" %}selected{% endif %}>Остаток</option>
+            </select>
+        </label>
+        <button type="submit" class="btn-primary">Найти</button>
+        <a href="/catalog/parts" class="btn-secondary">Сбросить</a>
+    </div>
+</form>
+
+<p class="results-info">
+    Найдено: <b>{{ total }}</b> запчастей. Страница {{ page }} / {{ pages }}.
+</p>
+
+{% if items %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Артикул</th>
+            <th>Название</th>
+            <th>Модель</th>
+            <th>Категория</th>
+            <th>Цена</th>
+            <th>Остаток</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in items %}
+        <tr>
+            <td><code>{{ p.article }}</code></td>
+            <td>{{ p.name[:60] }}</td>
+            <td>{{ p.category or "—" }}</td>
+            <td>{{ p.part_category or "—" }}</td>
+            <td>{{ p.price }} ₽</td>
+            <td>
+                {% if p.stock <= 0 %}<span class="badge badge-red">{{ p.stock }}</span>
+                {% elif p.stock <= 3 %}<span class="badge badge-yellow">{{ p.stock }}</span>
+                {% else %}<span class="badge badge-green">{{ p.stock }}</span>
+                {% endif %}
+            </td>
+            <td class="actions">
+                <a href="/catalog/parts/{{ p.article }}" class="btn-icon" title="Открыть">✏️</a>
+                <a href="/catalog/parts/{{ p.article }}/delete"
+                   class="btn-icon btn-icon-danger" title="Удалить"
+                   onclick="return confirm('Удалить запчасть?')">🗑</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if pages > 1 %}
+<div class="pagination">
+    {% if page > 1 %}
+    <a href="?{{ query_string }}page={{ page - 1 }}" class="btn-secondary">◀️ Назад</a>
+    {% endif %}
+    <span>Стр. {{ page }} / {{ pages }}</span>
+    {% if page < pages %}
+    <a href="?{{ query_string }}page={{ page + 1 }}" class="btn-secondary">Далее ▶️</a>
+    {% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<div class="empty-state"><p>Ничего не найдено.</p></div>
+{% endif %}
+
+{% endblock %}

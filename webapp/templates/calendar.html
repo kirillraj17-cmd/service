@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Календарь — СЕРВИС{% endblock %}
+{% block topbar_title %}Календарь{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">📅 Календарь записей</h1>
+        <p class="page-subtitle">Будущие активные записи клиентов</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        {% if user.role in ('owner', 'manager') %}
+        <a href="/bookings/offline" class="btn-primary">➕ Офлайн-запись</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="calendar-legend" style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px;font-size:13px;color:#555;">
+    <span>🟢 Свободно</span>
+    <span>🟡 Частично</span>
+    <span>🔴 Занято</span>
+    <span>⚫ Выходной</span>
+</div>
+
+{% if groups %}
+    {% for g in groups %}
+    <div class="form-section" style="margin-bottom:14px;">
+        <h2 class="section-title" style="margin-bottom:10px;">
+            <span style="font-size:22px;">{{ g['day_icon'] or '⚪' }}</span>
+            &nbsp;{{ g['date_display'] }}{% if g['date'] == today %} <span class="badge badge-blue">сегодня</span>{% endif %}
+            {% if g['clickable'] %}
+            <a href="/bookings/offline?date={{ g['date'] }}" class="btn-primary btn-sm" style="margin-left:10px;">➕ Записаться</a>
+            {% endif %}
+        </h2>
+        {% if g['items'] %}
+        <div class="table-wrap" style="box-shadow:none;">
+            <table class="table nice-table">
+                <thead>
+                    <tr>
+                        <th style="width:80px;">Время</th>
+                        <th>Клиент</th>
+                        <th>Телефон</th>
+                        <th>Техника</th>
+                        <th>Услуга</th>
+                        <th>Мастер</th>
+                        <th>Статус</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in g['items'] %}
+                    <tr class="clickable-row" onclick="if(!event.target.closest('a,button')) window.location='/bookings/{{ b.id }}'">
+                        <td><b>{{ b.booking_time }}</b></td>
+                        <td><a href="/bookings/{{ b.id }}" class="link-strong">{{ b.full_name or '—' }}</a></td>
+                        <td>{{ b.phone or '—' }}</td>
+                        <td>{{ b.vehicle_type or '—' }}{% if b.vehicle_model %} ({{ b.vehicle_model }}){% endif %}</td>
+                        <td>{{ b.service_type or '—' }}</td>
+                        <td>{{ b.master_name or '—' }}</td>
+                        <td>
+                            {% if b.status == 'confirmed' %}<span class="badge badge-yellow">⏳ Ожидает</span>
+                            {% elif b.status == 'approved' %}<span class="badge badge-green">✅ Подтверждена</span>
+                            {% elif b.status == 'in_progress' %}<span class="badge badge-blue">🛠 В работе</span>
+                            {% else %}<span class="badge">{{ b.status }}</span>{% endif %}
+                        </td>
+                        <td class="actions"><a href="/bookings/{{ b.id }}" class="btn-secondary btn-sm">Открыть</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="muted" style="margin:0;">Нет активных записей на эту дату.</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+{% else %}
+<div class="empty-state"><p>Нет данных для отображения.</p></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Офлайн-запись — СЕРВИС{% endblock %}
+{% block topbar_title %}Офлайн-запись{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">➕ Офлайн-запись</h1>
+        <p class="page-subtitle">Создание записи для клиента в салоне (без бота)</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="/calendar" class="btn-secondary">◀️ К календарю</a>
+    </div>
+</div>
+
+{% if success %}<div class="alert alert-success">✅ Офлайн-запись создана</div>{% endif %}
+{% if error %}<div class="alert alert-error">❌ {{ error }}</div>{% endif %}
+
+<form method="post" action="/bookings/offline" class="edit-form" id="offline-form">
+    <input type="hidden" name="csrf_token" value="">
+
+    <div class="form-section">
+        <h2 class="section-title">👤 Клиент</h2>
+        <div class="form-grid">
+            <label class="form-group">ФИО
+                <input type="text" name="full_name" class="form-input" required placeholder="Иванов Иван Иванович">
+            </label>
+            <label class="form-group">Телефон
+                <input type="text" name="phone" class="form-input" required placeholder="+7XXXXXXXXXX">
+            </label>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="section-title">🚗 Техника</h2>
+        <div class="form-grid">
+            <label class="form-group">Тип техники
+                <select name="vehicle_type" class="form-input">
+                    {% for v in ["Квадроцикл", "Мотоцикл", "Гидроцикл", "Снегоход"] %}
+                    <option value="{{ v }}">{{ v }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="form-group">Модель
+                <input type="text" name="vehicle_model" class="form-input" placeholder="Марка, модель">
+            </label>
+            <label class="form-group">Год техники
+                <input type="text" name="vehicle_year" class="form-input" placeholder="Например, 2021">
+            </label>
+        </div>
+        <p class="form-hint">Год техники может быть указан при записи и при редактировании.</p>
+    </div>
+
+    <div class="form-section">
+        <h2 class="section-title">🔧 Услуга, дата и время</h2>
+        <div class="form-grid">
+            <label class="form-group">Услуга
+                <select name="service_type" id="service_type" class="form-input">
+                    {% for s in ["Диагностика", "Техобслуживание", "Ремонт"] %}
+                    <option value="{{ s }}">{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="form-group">Дата
+                <select name="booking_date" id="booking_date" class="form-input" required>
+                    <option value="">— выберите дату —</option>
+                    {% for d in dates %}
+                    <option value="{{ d }}">{{ d }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="form-group">Время
+                <select name="booking_time" id="booking_time" class="form-input" required>
+                    <option value="">— выберите время —</option>
+                </select>
+            </label>
+            <label class="form-group">Мастер (опционально)
+                <select name="master_id" class="form-input">
+                    <option value="">— не назначен —</option>
+                    {% for m in masters %}
+                    <option value="{{ m.user_id }}">{{ m.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        </div>
+        <label class="form-group" style="margin-top:10px;">Комментарий
+            <textarea name="comment" rows="2" class="form-input" placeholder="-"></textarea>
+        </label>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn-primary">✅ Создать запись</button>
+        <a href="/calendar" class="btn-secondary">Отмена</a>
+    </div>
+</form>
+
+<script>
+(function(){
+  var dateSel = document.getElementById('booking_date');
+  var timeSel = document.getElementById('booking_time');
+  var svcSel = document.getElementById('service_type');
+  async function loadTimes(){
+    if(!dateSel || !timeSel) return;
+    var d = dateSel.value || '';
+    var s = (svcSel && svcSel.value) || 'Диагностика';
+    timeSel.innerHTML = '<option value="">Загрузка...</option>';
+    if(!d){ timeSel.innerHTML = '<option value="">— выберите время —</option>'; return; }
+    try{
+      var r = await fetch('/api/schedule/times?date='+encodeURIComponent(d)+'&service='+encodeURIComponent(s), {credentials:'same-origin'});
+      var data = await r.json();
+      var times = (data && data.times) ? data.times : [];
+      if(!times.length){ timeSel.innerHTML = '<option value="">Нет свободного времени</option>'; return; }
+      var html = '<option value="">— выберите время —</option>';
+      times.forEach(function(t){ html += '<option value="'+t+'">'+t+'</option>'; });
+      timeSel.innerHTML = html;
+    }catch(e){ timeSel.innerHTML = '<option value="">Ошибка загрузки</option>'; }
+  }
+  if(dateSel) dateSel.addEventListener('change', loadTimes);
+  if(svcSel) svcSel.addEventListener('change', loadTimes);
+})();
+</script>
+{% endblock %}

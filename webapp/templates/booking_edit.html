@@ -1,0 +1,435 @@
+{% extends "base.html" %}
+
+{% block title %}Запись #{{ b.id }} — СЕРВИС{% endblock %}
+{% block topbar_title %}Запись #{{ b.id }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">✏️ Запись #{{ b.id }}</h1>
+        <p class="page-subtitle">{{ b.work_order_open_date_display or b.booking_date_display or b.booking_date }} · {{ b.full_name or "—" }}</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <a href="/bookings/{{ b.id }}" class="btn-secondary">👁 Просмотр</a>
+        {% if user.role in ('owner','manager','elena') %}
+        <a href="/bookings/{{ b.id }}/work-order/generate?type=regular" class="btn-primary btn-sm">🧾 Заказ-наряд</a>
+        <a href="/bookings/{{ b.id }}/work-order/generate?type=warranty" class="btn-secondary btn-sm">🛡 Гарантия</a>
+        {% endif %}
+        <a href="/bookings" class="btn-secondary">◀️ К списку</a>
+    </div>
+</div>
+
+{% if success %}<div class="alert alert-success">✅ Изменения сохранены</div>{% endif %}
+{% if error %}<div class="alert alert-error">❌ {{ error }}</div>{% endif %}
+
+{% set total_price = (b.price_service or 0) + (b.price_parts or 0) %}
+{% set can_edit_prices = (user.role in ('owner','manager')) and (not readonly) %}
+{% set default_rate = b.default_hour_rate or 3700 %}
+
+<form method="post" action="/bookings/{{ b.id }}" class="edit-form" id="booking-form" data-default-rate="{{ default_rate }}">
+
+    <div class="form-section">
+        <h2 class="section-title">👤 Клиент</h2>
+        <div class="form-grid">
+            <label class="form-group">ФИО
+                <input type="text" name="full_name" value="{{ b.full_name or '' }}" class="form-input" required {% if readonly %}disabled{% endif %}>
+            </label>
+            <label class="form-group">Телефон
+                <input type="text" name="phone" value="{{ b.phone or '' }}" class="form-input" required {% if readonly %}disabled{% endif %}>
+            </label>
+        </div>
+        {% if b.cfmoto_info %}
+        <p class="form-hint">CFMOTO (из файла покупателей): {{ b.cfmoto_info.client or '—' }} · {{ b.cfmoto_info.model or '—' }}{% if b.cfmoto_info.vin %} · VIN {{ b.cfmoto_info.vin }}{% endif %}{% if b.cfmoto_info.engine_no %} · двиг. {{ b.cfmoto_info.engine_no }}{% endif %}</p>
+        {% endif %}
+    </div>
+
+    <div class="form-section">
+        <h2 class="section-title">🚗 Техника</h2>
+        <div class="form-grid">
+            <label class="form-group">Тип техники
+                <select name="vehicle_type" id="vehicle_type" class="form-input" {% if readonly %}disabled{% endif %}>
+                    {% for v in ["Квадроцикл", "Мотоцикл", "Гидроцикл", "Снегоход"] %}
+                    <option value="{{ v }}" {% if b.vehicle_type == v %}selected{% endif %}>{{ v }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="form-group">Модель
+                <input type="text" name="vehicle_model" id="vehicle_model" value="{{ b.vehicle_model or '' }}" placeholder="Марка, модель" class="form-input" {% if readonly %}disabled{% endif %}>
+            </label>
+            <label class="form-group">Год техники
+                <input type="text" name="vehicle_year" value="{{ b.vehicle_year or '' }}" placeholder="Например, 2021" class="form-input" {% if readonly %}disabled{% endif %}>
+            </label>
+            <label class="form-group">На гарантии
+                {% if user.role == 'owner' %}
+                <select name="is_warranty" class="form-input">
+                    <option value="0" {% if not b.is_warranty %}selected{% endif %}>Нет</option>
+                    <option value="1" {% if b.is_warranty %}selected{% endif %}>Да</option>
+                </select>
+                {% else %}
+                <input type="hidden" name="is_warranty" value="{{ 1 if b.is_warranty else 0 }}">
+                <input type="text" value="{{ 'Да' if b.is_warranty else 'Нет' }}" class="form-input" disabled>
+                {% endif %}
+            </label>
+            <label class="form-group">VIN
+                <input type="text" name="vin" value="{{ b.vin or '' }}" class="form-input" placeholder="VIN">
+            </label>
+            <label class="form-group">№ Двигателя
+                <input type="text" name="engine_no" value="{{ b.engine_no or '' }}" class="form-input" placeholder="№ двигателя">
+            </label>
+            <label class="form-group">Форма оплаты
+                {% if user.role == 'owner' %}
+                <select name="payment_form" class="form-input">
+                    <option value="" {% if not b.payment_form %}selected{% endif %}>— не указана —</option>
+                    <option value="Наличный" {% if b.payment_form == 'Наличный' %}selected{% endif %}>Наличный</option>
+                    <option value="По счёту" {% if b.payment_form == 'По счёту' %}selected{% endif %}>По счёту</option>
+                    <option value="Безналичный" {% if b.payment_form == 'Безналичный' %}selected{% endif %}>Безналичный</option>
+                </select>
+                {% else %}
+                <input type="text" value="{{ b.payment_form or '—' }}" class="form-input" disabled>
+                {% endif %}
+            </label>
+            <label class="form-group">Дата открытия заказ-наряда
+                <input type="text" name="work_order_open_date" value="{{ b.work_order_open_date_display or b.booking_date_display or '' }}" class="form-input" placeholder="09.11.2026" {% if readonly %}disabled{% endif %}>
+            </label>
+            <label class="form-group">Дата закрытия заказ-наряда
+                <input type="text" name="work_order_close_date" value="{{ b.work_order_close_date_display or '' }}" class="form-input" placeholder="09.11.2026" {% if readonly %}disabled{% endif %}>
+            </label>
+        </div>
+        <p class="form-hint">Год техники и гарантия выставляются владелец (гарантия — при подтверждении/редактировании). VIN и № двигателя подставляются автоматически из `data/cfmoto_buyers.xlsx` по ФИО/телефону, если клиент там есть; владелец может указать вручную. Стоимость н/ч: CFMOTO — 3000 ₽, остальная техника — 3700 ₽. Форму оплаты выставляет владелец при завершении записи.</p>
+    </div>
+
+    <div class="form-section">
+        <h2 class="section-title">🔧 Услуга и запись</h2>
+        <div class="form-grid">
+            <label class="form-group">Услуга
+                <select name="service_type" class="form-input" {% if readonly %}disabled{% endif %}>
+                    {% for s in ["Диагностика", "Техобслуживание", "Ремонт"] %}
+                    <option value="{{ s }}" {% if b.service_type == s %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="form-group">Статус
+                <select name="status" class="form-input" {% if readonly %}disabled{% endif %}>
+                    <option value="confirmed" {% if b.status == "confirmed" %}selected{% endif %}>⏳ Ожидает</option>
+                    <option value="approved" {% if b.status == "approved" %}selected{% endif %}>✅ Подтверждена</option>
+                    <option value="in_progress" {% if b.status == "in_progress" %}selected{% endif %}>🛠 В работе</option>
+                    <option value="completed" {% if b.status == "completed" %}selected{% endif %}>🏁 Завершена</option>
+                    <option value="cancelled" {% if b.status == "cancelled" %}selected{% endif %}>❌ Отменена</option>
+                </select>
+            </label>
+            <label class="form-group">Дата записи (план)
+                <input type="date" name="booking_date" value="{{ b.booking_date or '' }}" class="form-input" required {% if readonly %}disabled{% endif %}>
+            </label>
+            <label class="form-group">Время записи (план)
+                <input type="time" name="booking_time" value="{{ b.booking_time or '' }}" class="form-input" required {% if readonly %}disabled{% endif %}>
+            </label>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="section-title">🧑‍🔧 Мастер и пробег</h2>
+        <div class="form-grid">
+            <label class="form-group">Мастер
+                <select name="master_id" class="form-input" {% if readonly %}disabled{% endif %}>
+                    <option value="">— не назначен —</option>
+                    {% for m in masters %}
+                    <option value="{{ m.user_id }}" {% if b.master_id == m.user_id %}selected{% endif %}>{{ m.name }} (ID: {{ m.user_id }})</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="form-group">Пробег (км)
+                <input type="number" name="mileage" value="{{ b.mileage or '' }}" class="form-input">
+            </label>
+        </div>
+    </div>
+
+    {% if not can_edit_prices %}
+    <div class="form-section">
+        <h2 class="section-title">🛠 Работы и запчасти (заполняет мастер)</h2>
+        <label class="form-group">Выполненные работы (каждая с новой строки или через запятую)
+            <textarea name="work_done" rows="5" class="form-input" placeholder="ТО&#10;Замена пыльника">{{ b.work_done or '' }}</textarea>
+        </label>
+        <label class="form-group" style="margin-top:12px;">Запчасти — артикулы (через запятую/строку; можно qty: <code>0800-1123</code>, <code>0820-1234 x2</code>)
+            <textarea name="parts_used" rows="4" class="form-input" placeholder="0800-1123, 0820-1234">{{ b.parts_used or '' }}</textarea>
+        </label>
+        <p class="form-hint">После сохранения владелец выставит суммы работ (н/ч посчитаются автоматически от суммы и ставки н/ч) и цены запчастей.</p>
+    </div>
+    {% endif %}
+
+    <div class="form-section">
+        <h2 class="section-title">🛠 Работы — сумма и ставка н/ч</h2>
+        <div class="table-wrap" style="box-shadow:none;">
+            <table class="table nice-table" id="works-table">
+                <thead>
+                    <tr>
+                        <th>Работа</th>
+                        <th style="width:110px;">н/ч</th>
+                        <th style="width:150px;">Стоимость н/ч (₽)</th>
+                        <th style="width:140px;">Сумма (₽)</th>
+                        {% if can_edit_prices %}<th style="width:70px;">Действие</th>{% endif %}
+                    </tr>
+                </thead>
+                <tbody id="works-body">
+                    {% for w in (b.work_items or []) %}
+                    <tr>
+                        <td>
+                            {% if can_edit_prices %}
+                            <input type="text" name="work_name" value="{{ w.name }}" class="form-input" placeholder="Название работы">
+                            {% else %}
+                            {{ w.name }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if can_edit_prices %}
+                            <input type="text" value="{{ ("%.3f"|format(w.norm_hours or 0)).rstrip('0').rstrip('.') or '0' }}" class="form-input work-norm-view" readonly>
+                            {% else %}
+                            {{ ("%.3f"|format(w.norm_hours or 0)).rstrip('0').rstrip('.') or '0' }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if can_edit_prices %}
+                            <input type="number" min="0" name="work_hour_rate" value="{{ w.hour_rate or default_rate }}" class="form-input work-rate" oninput="recalcWorkFromSum(this)">
+                            {% else %}
+                            {{ w.hour_rate or default_rate }} ₽
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if can_edit_prices %}
+                            <input type="number" min="0" name="work_price" value="{{ w.price or 0 }}" class="form-input work-price" oninput="recalcWorkFromSum(this)">
+                            {% else %}
+                            <b>{{ w.price or 0 }} ₽</b>
+                            {% endif %}
+                        </td>
+                        {% if can_edit_prices %}<td><button type="button" class="btn-icon btn-icon-danger" onclick="removeRow(this);recalcTotals();" title="Удалить">🗑</button></td>{% endif %}
+                    </tr>
+                    {% endfor %}
+                    {% if not b.work_items %}
+                    <tr class="empty-row"><td colspan="{{ 5 if can_edit_prices else 4 }}" class="muted">Работы не указаны</td></tr>
+                    {% endif %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="{{ 3 if can_edit_prices else 3 }}" style="text-align:right;"><b>Итого по работам:</b></td>
+                        <td><b><span id="work-total">{{ b.work_items_sum or b.price_service or 0 }}</span> ₽</b></td>
+                        {% if can_edit_prices %}<td></td>{% endif %}
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        {% if can_edit_prices %}
+        <div style="margin-top:10px;"><button type="button" class="btn-secondary" onclick="addWorkRow()">➕ Добавить работу</button></div>
+        <p class="form-hint" style="margin-top:8px;">Владелец выставляет сумму работы. н/ч = сумма ÷ стоимость н/ч (округление до тысячных). Для CFMOTO ставка 3000 ₽, для остальной техники 3700 ₽.</p>
+        {% else %}
+        <p class="form-hint" style="margin-top:8px;">Суммы работ и ставки н/ч проставляет владелец/менеджер.</p>
+        {% endif %}
+    </div>
+
+    <div class="form-section">
+        <h2 class="section-title">🔩 Запчасти — таблица (артикул / название / кол-во / цена)</h2>
+        <div class="table-wrap" style="box-shadow:none;">
+            <table class="table nice-table" id="parts-table">
+                <thead>
+                    <tr>
+                        <th>Артикул</th>
+                        <th>Название</th>
+                        <th style="width:90px;">Кол-во</th>
+                        <th style="width:140px;">Цена за шт (₽)</th>
+                        <th style="width:120px;">Сумма</th>
+                        {% if can_edit_prices %}<th style="width:90px;">Действие</th>{% endif %}
+                    </tr>
+                </thead>
+                <tbody id="parts-body">
+                    {% for p in (b.part_line_items or []) %}
+                    <tr>
+                        <td>
+                            {% if can_edit_prices %}
+                            <input type="text" name="part_article" value="{{ p.article }}" class="form-input" placeholder="Артикул">
+                            {% else %}
+                            <code>{{ p.article }}</code>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if can_edit_prices %}
+                            <input type="text" name="part_name" value="{{ p.name or '' }}" class="form-input" placeholder="Название">
+                            {% else %}
+                            {{ p.name or "—" }} {% if p.found %}<span class="badge badge-green">в каталоге</span>{% elif p.article %}<span class="badge badge-red">нет в каталоге</span>{% endif %}
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if can_edit_prices %}
+                            <input type="number" name="part_qty" value="{{ p.qty or 1 }}" min="1" class="form-input part-qty" oninput="recalcTotals()">
+                            {% else %}
+                            {{ p.qty or 1 }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if can_edit_prices %}
+                            <input type="number" name="part_price" value="{{ p.price or 0 }}" min="0" class="form-input part-price" oninput="recalcTotals()">
+                            {% else %}
+                            <b>{{ p.price or 0 }} ₽</b>
+                            {% endif %}
+                        </td>
+                        <td><b><span class="part-sum">{{ (p.price or 0) * (p.qty or 1) }}</span> ₽</b></td>
+                        {% if can_edit_prices %}<td><button type="button" class="btn-icon btn-icon-danger" onclick="removeRow(this);recalcTotals();" title="Удалить">🗑</button></td>{% endif %}
+                    </tr>
+                    {% endfor %}
+                    {% if not b.part_line_items %}
+                    <tr class="empty-row"><td colspan="{{ 6 if can_edit_prices else 5 }}" class="muted">Запчасти не указаны</td></tr>
+                    {% endif %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="{{ 4 if can_edit_prices else 3 }}" style="text-align:right;"><b>Итого по запчастям:</b></td>
+                        <td><b><span id="parts-total">{{ b.parts_catalog_sum or b.price_parts or 0 }}</span> ₽</b></td>
+                        {% if can_edit_prices %}<td></td>{% endif %}
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        {% if can_edit_prices %}
+        <div style="margin-top:10px;"><button type="button" class="btn-secondary" onclick="addPartRow()">➕ Добавить запчасть</button></div>
+        <p class="form-hint" style="margin-top:8px;">Цены из каталога подставляются автоматически, но каждую позицию можно изменить.</p>
+        {% else %}
+        <p class="form-hint" style="margin-top:8px;">Цены запчастей проставляет владелец/менеджер.</p>
+        {% endif %}
+
+        {% if user.role != 'elena' %}
+        <div style="margin-top:14px;">
+            <label class="form-group">Комментарий от менеджера
+                <textarea name="manager_comment" rows="2" class="form-input" {% if readonly %}disabled{% endif %}>{{ b.manager_comment or '' }}</textarea>
+            </label>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="form-section">
+        <h2 class="section-title">💰 Итог</h2>
+        <p style="font-size:16px;margin:0;">Работы: <b><span id="total-work">{{ b.price_service or 0 }}</span> ₽</b> &nbsp;+&nbsp; Запчасти: <b><span id="total-parts">{{ b.price_parts or 0 }}</span> ₽</b> &nbsp;=&nbsp; <b style="font-size:20px;"><span id="total-all">{{ total_price }}</span> ₽</b></p>
+        {% if can_edit_prices %}<p class="form-hint" style="margin-top:8px;">Итоги сохраняются по строкам таблиц при нажатии «Сохранить».</p>{% endif %}
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn-primary">💾 Сохранить</button>
+        <a href="/bookings/{{ b.id }}" class="btn-secondary">👁 Просмотр</a>
+        <a href="/bookings" class="btn-secondary">Отмена</a>
+        {% if not readonly %}
+        <a href="/bookings/{{ b.id }}/delete" class="btn-danger" onclick="return confirm('Удалить запись #{{ b.id }}?')">🗑 Удалить</a>
+        {% endif %}
+    </div>
+</form>
+
+{% if user.role in ("owner", "manager") %}
+<div class="form-section">
+    <h2 class="section-title">⚡ Действия</h2>
+    <div class="form-actions" style="flex-wrap:wrap;">
+        {% if b.status == "confirmed" %}
+        <a href="/bookings/{{ b.id }}/action/confirm" class="btn-primary" onclick="return confirm('Подтвердить запись #{{ b.id }}?')">✅ Подтвердить</a>
+        {% endif %}
+        {% if b.status in ("confirmed", "approved") %}
+        <a href="/bookings/{{ b.id }}/action/start" class="btn-primary" onclick="return confirm('Начать работу по записи #{{ b.id }}?')">🛠 Начать работу</a>
+        {% endif %}
+        {% if b.status == "in_progress" %}
+        <a href="/bookings/{{ b.id }}/action/complete" class="btn-primary" onclick="return confirm('Завершить работу по записи #{{ b.id }}? Убедитесь, что выставлены цены работ/запчастей и форма оплаты (владелец).')">🏁 Завершить ремонт</a>
+        {% endif %}
+        {% if b.status not in ("completed", "cancelled") %}
+        <a href="/bookings/{{ b.id }}/action/cancel" class="btn-danger" onclick="return confirm('Отменить запись #{{ b.id }}?')">❌ Отменить</a>
+        {% endif %}
+        {% if b.status == "completed" %}
+        <span class="badge badge-gray" style="padding:10px 16px;font-size:13px;">🏁 Запись завершена</span>
+        {% if total_price == 0 %}<span class="badge badge-yellow" style="padding:10px 16px;font-size:13px;">💰 Цены не выставлены — заполните таблицы выше и сохраните</span>{% endif %}
+        {% endif %}
+        {% if b.status == "cancelled" %}<span class="badge badge-red" style="padding:10px 16px;font-size:13px;">❌ Запись отменена</span>{% endif %}
+    </div>
+</div>
+{% endif %}
+
+{% if can_edit_prices %}
+<script>
+function getDefaultRate(){
+  var vt=(document.getElementById('vehicle_type')||{}).value||'';
+  var vm=(document.getElementById('vehicle_model')||{}).value||'';
+  var t=(vt+' '+vm).toLowerCase();
+  if(t.indexOf('cfmoto')!==-1 || t.indexOf('cf moto')!==-1 || t.indexOf('cf-moto')!==-1) return 3000;
+  return 3700;
+}
+function removeEmptyRows(tbodyId){var tb=document.getElementById(tbodyId);if(!tb)return;tb.querySelectorAll('.empty-row').forEach(function(r){r.remove();});}
+function removeRow(btn){var tr=btn.closest('tr');if(tr)tr.remove();}
+function fmtNh(x){
+  var n=Math.round((parseFloat(x)||0)*1000)/1000;
+  if(!isFinite(n)) n=0;
+  var s=n.toFixed(3).replace(/\.0+$/,'').replace(/(\.[0-9]*?)0+$/,'$1').replace(/\.$/,'');
+  return s===''?'0':s;
+}
+function recalcWorkFromSum(el){
+  var tr=el ? el.closest('tr') : null; if(!tr) return;
+  var nhEl=tr.querySelector('.work-norm-view');
+  var rateEl=tr.querySelector('input.work-rate');
+  var priceEl=tr.querySelector('input.work-price');
+  var price=parseInt((priceEl&&priceEl.value||'0'),10)||0;
+  var rate=parseInt((rateEl&&rateEl.value||'0'),10)||0;
+  if(nhEl){ nhEl.value = (rate>0) ? fmtNh(price/rate) : '0'; }
+  recalcTotals();
+}
+function addWorkRow(){
+  removeEmptyRows('works-body');
+  var tb=document.getElementById('works-body'); var tr=document.createElement('tr');
+  var rate=getDefaultRate();
+  tr.innerHTML='<td><input type="text" name="work_name" value="" class="form-input" placeholder="Название работы"></td>'+
+    '<td><input type="text" value="0" class="form-input work-norm-view" readonly></td>'+
+    '<td><input type="number" min="0" name="work_hour_rate" value="'+rate+'" class="form-input work-rate" oninput="recalcWorkFromSum(this)"></td>'+
+    '<td><input type="number" min="0" name="work_price" value="0" class="form-input work-price" oninput="recalcWorkFromSum(this)"></td>'+
+    '<td><button type="button" class="btn-icon btn-icon-danger" onclick="removeRow(this);recalcTotals();" title="Удалить">🗑</button></td>';
+  tb.appendChild(tr); recalcTotals();
+}
+function addPartRow(){
+  removeEmptyRows('parts-body');
+  var tb=document.getElementById('parts-body'); var tr=document.createElement('tr');
+  tr.innerHTML='<td><input type="text" name="part_article" value="" class="form-input" placeholder="Артикул"></td>'+
+    '<td><input type="text" name="part_name" value="" class="form-input" placeholder="Название"></td>'+
+    '<td><input type="number" name="part_qty" value="1" min="1" class="form-input part-qty" oninput="recalcTotals()"></td>'+
+    '<td><input type="number" name="part_price" value="0" min="0" class="form-input part-price" oninput="recalcTotals()"></td>'+
+    '<td><b><span class="part-sum">0</span> ₽</b></td>'+
+    '<td><button type="button" class="btn-icon btn-icon-danger" onclick="removeRow(this);recalcTotals();" title="Удалить">🗑</button></td>';
+  tb.appendChild(tr); recalcTotals();
+}
+function recalcTotals(){
+  var workTotal=0;
+  document.querySelectorAll('#works-body tr').forEach(function(tr){
+    var inp=tr.querySelector('input.work-price');
+    if(inp) workTotal += parseInt(inp.value||'0',10)||0;
+  });
+  var partsTotal=0;
+  document.querySelectorAll('#parts-body tr').forEach(function(tr){
+    var q=tr.querySelector('input.part-qty');
+    var p=tr.querySelector('input.part-price');
+    var qty=q?(parseInt(q.value||'1',10)||1):1;
+    var price=p?(parseInt(p.value||'0',10)||0):0;
+    var sum=qty*price; partsTotal+=sum;
+    var s=tr.querySelector('.part-sum'); if(s) s.textContent=sum;
+  });
+  function setText(id,v){var el=document.getElementById(id); if(el) el.textContent=v;}
+  setText('work-total',workTotal); setText('parts-total',partsTotal);
+  setText('total-work',workTotal); setText('total-parts',partsTotal); setText('total-all',workTotal+partsTotal);
+}
+document.addEventListener('DOMContentLoaded', function(){
+  var vt=document.getElementById('vehicle_type'); var vm=document.getElementById('vehicle_model');
+  function applyRateDefaults(){
+    var rate=getDefaultRate();
+    document.querySelectorAll('#works-body tr').forEach(function(tr){
+      var rateEl=tr.querySelector('input.work-rate');
+      if(rateEl){ rateEl.value=rate; }
+      recalcWorkFromSum(rateEl);
+    });
+  }
+  if(vt) vt.addEventListener('change', applyRateDefaults);
+  if(vm) vm.addEventListener('input', applyRateDefaults);
+  document.querySelectorAll('#works-body tr').forEach(function(tr){
+    var priceEl=tr.querySelector('input.work-price');
+    if(priceEl) recalcWorkFromSum(priceEl);
+  });
+  recalcTotals();
+});
+</script>
+{% endif %}
+
+{% endblock %}

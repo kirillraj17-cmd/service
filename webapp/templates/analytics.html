@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+
+{% block title %}Аналитика — СЕРВИС{% endblock %}
+{% block topbar_title %}📈 Аналитика{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">📈 Аналитика</h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="/analytics/export?period=month" class="btn-primary">📥 Экспорт Excel (месяц)</a>
+        <a href="/analytics/export?period=week" class="btn-secondary">📥 Неделя</a>
+        <a href="/analytics/export?period=day" class="btn-secondary">📥 День</a>
+    </div>
+</div>
+
+<!-- Общие цифры -->
+<div class="cards-grid">
+    <div class="card card-revenue">
+        <div class="card-label">💰 Общая выручка</div>
+        <div class="card-value">{{ data.revenue_total.revenue }} <span class="unit">{{ data.currency }}</span></div>
+        <div class="card-sub">{{ data.revenue_total.count }} завершённых</div>
+    </div>
+    <div class="card">
+        <div class="card-label">💳 Средний чек</div>
+        <div class="card-value">{{ data.revenue_total.avg_check }} <span class="unit">{{ data.currency }}</span></div>
+    </div>
+    <div class="card card-blue">
+        <div class="card-label">📋 Всего записей</div>
+        <div class="card-value">{{ data.summary.total }}</div>
+        <div class="card-sub">отменено {{ data.summary.cancel_rate }}%</div>
+    </div>
+    <div class="card">
+        <div class="card-label">👥 Клиентов</div>
+        <div class="card-value">{{ data.summary.clients }}</div>
+        <div class="card-sub">средняя оценка: {{ data.summary.avg_rating or "—" }}</div>
+    </div>
+    <div class="card {% if data.debts.sum > 0 %}card-red{% else %}card-green{% endif %}">
+        <div class="card-label">⚠️ Долги (core)</div>
+        <div class="card-value">{{ data.debts.sum }} <span class="unit">{{ data.currency }}</span></div>
+        <div class="card-sub">заказов: {{ data.debts.count }}</div>
+    </div>
+</div>
+
+<!-- По мастерам — новая секция -->
+<div class="chart-block">
+    <h2 class="section-title">🧑‍🔧 Эффективность мастеров (30 дней)</h2>
+    {% if data.masters_performance %}
+    <table class="table">
+        <thead>
+            <tr><th>Мастер</th><th>Активен</th><th>Записей</th><th>Завершено</th><th>Отменено</th><th>Выручка</th><th>Ср. чек</th><th>Загрузка</th></tr>
+        </thead>
+        <tbody>
+            {% for m in data.masters_performance %}
+            <tr>
+                <td>
+                    {% if m.is_active %}<span class="badge badge-green">🟢</span>{% else %}<span class="badge badge-gray">⚪</span>{% endif %}
+                    <b>{{ m.name }}</b>
+                </td>
+                <td>{% if m.is_active %}Да{% else %}Нет{% endif %}</td>
+                <td>{{ m.total_cnt }}</td>
+                <td>{{ m.completed_cnt }}</td>
+                <td>{% if m.cancelled_cnt > 0 %}<span style="color:var(--rose);">{{ m.cancelled_cnt }}</span>{% else %}0{% endif %}</td>
+                <td><b>{{ m.revenue }} {{ data.currency }}</b></td>
+                <td>{{ m.avg_check }} {{ data.currency }}</td>
+                <td>{{ m.utilization }}%</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><p>Нет мастеров для аналитики.</p></div>
+    {% endif %}
+    <p class="form-hint">Загрузка = завершённые / (всего записей мастера за 30 дней) × 100%.</p>
+</div>
+
+<!-- Выручка по месяцам (график) -->
+<div class="chart-block">
+    <h2 class="section-title">📈 Выручка за 12 месяцев</h2>
+    {% if data.months %}
+    <div class="chart-wrap">
+        <svg viewBox="0 0 900 200" class="chart-svg" preserveAspectRatio="none">
+            {% set max_rev = data.months | map(attribute='total_rev') | max %}
+            {% if max_rev == 0 %}{% set max_rev = 1 %}{% endif %}
+            {% set reversed_months = data.months | reverse | list %}
+            {% for point in reversed_months %}
+                {% set x = loop.index0 * 75 %}
+                {% set h = (point.total_rev / max_rev * 180) | int %}
+                <rect x="{{ x + 4 }}" y="{{ 190 - h }}" width="66" height="{{ h }}"
+                      fill="#4a90e2" opacity="0.8">
+                    <title>{{ point.ym }}: {{ point.total_rev }} {{ data.currency }} ({{ point.cnt }})</title>
+                </rect>
+            {% endfor %}
+            <line x1="0" y1="190" x2="900" y2="190" stroke="#ccc" stroke-width="1"/>
+        </svg>
+    </div>
+    <div class="chart-labels">
+        {% for point in reversed_months %}
+        <span class="chart-label" style="min-width: 66px; text-align: center;">{{ point.ym[2:] }}</span>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+<!-- По услугам -->
+<div class="chart-block">
+    <h2 class="section-title">🔧 По услугам</h2>
+    <table class="table">
+        <thead>
+            <tr><th>Услуга</th><th>Кол-во</th><th>Работы</th><th>Запчасти</th><th>Итого</th></tr>
+        </thead>
+        <tbody>
+            {% for s in data.by_service %}
+            <tr>
+                <td>{{ s.service_type }}</td>
+                <td>{{ s.cnt }}</td>
+                <td>{{ s.service_rev }} {{ data.currency }}</td>
+                <td>{{ s.parts_rev }} {{ data.currency }}</td>
+                <td><b>{{ s.total_rev }} {{ data.currency }}</b></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Топ клиентов -->
+<div class="chart-block">
+    <h2 class="section-title">👑 Топ-10 клиентов</h2>
+    <table class="table">
+        <thead>
+            <tr><th>#</th><th>Клиент</th><th>Телефон</th><th>Визитов</th><th>Выручка</th></tr>
+        </thead>
+        <tbody>
+            {% for c in data.top_clients %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>
+                    <a href="/clients/{{ c.phone }}" style="text-decoration:none;color:var(--text);">{{ c.full_name }}</a>
+                </td>
+                <td>{{ c.phone }}</td>
+                <td>{{ c.completed }}</td>
+                <td><b>{{ c.revenue }} {{ data.currency }}</b></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Топ запчастей -->
+<div class="chart-block">
+    <h2 class="section-title">🔩 Топ-15 запчастей</h2>
+    {% if data.top_parts %}
+    <table class="table">
+        <thead>
+            <tr><th>#</th><th>Название</th><th>Раз использовано</th></tr>
+        </thead>
+        <tbody>
+            {% for name, cnt in data.top_parts %}
+            <tr><td>{{ loop.index }}</td><td>{{ name }}</td><td>{{ cnt }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty-state">Нет данных.</p>
+    {% endif %}
+</div>
+
+<!-- Топ работ -->
+<div class="chart-block">
+    <h2 class="section-title">🏆 Топ-15 работ</h2>
+    {% if data.top_works %}
+    <table class="table">
+        <thead>
+            <tr><th>#</th><th>Работа</th><th>Кол-во</th><th>Выручка</th></tr>
+        </thead>
+        <tbody>
+            {% for w in data.top_works %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ w.name[:60] }}</td>
+                <td>{{ w.cnt }}</td>
+                <td>{{ w.total_revenue or 0 }} {{ data.currency }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty-state">Нет данных.</p>
+    {% endif %}
+</div>
+
+<!-- Посещения -->
+<div class="chart-block">
+    <h2 class="section-title">📊 Посещения и возвраты</h2>
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-label">👥 Всего клиентов</div>
+            <div class="card-value">{{ data.visits.total_clients }}</div>
+        </div>
+        <div class="card">
+            <div class="card-label">1️⃣ Один визит</div>
+            <div class="card-value">{{ data.visits.once }}</div>
+        </div>
+        <div class="card">
+            <div class="card-label">2️⃣ Два визита</div>
+            <div class="card-value">{{ data.visits.twice }}</div>
+        </div>
+        <div class="card">
+            <div class="card-label">3️⃣+ Три и более</div>
+            <div class="card-value">{{ data.visits.three_plus }}</div>
+        </div>
+        <div class="card card-green">
+            <div class="card-label">🔁 Возвраты</div>
+            <div class="card-value">{{ data.repeat_rate }}%</div>
+        </div>
+        <div class="card">
+            <div class="card-label">📅 Средний интервал</div>
+            <div class="card-value">{{ data.avg_days }} <span class="unit">дн.</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- По дням недели -->
+<div class="chart-block">
+    <h2 class="section-title">📅 Записи по дням недели</h2>
+    <table class="table">
+        <thead><tr><th>День</th><th>Записей</th></tr></thead>
+        <tbody>
+            {% for w in data.weekdays %}
+            <tr><td>{{ w.day }}</td><td>{{ w.count }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

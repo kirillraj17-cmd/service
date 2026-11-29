@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Работы — СЕРВИС{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">🛠 Каталог работ</h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="/catalog/works/new" class="btn-primary">➕ Добавить работу</a>
+        <a href="/catalog/parts" class="btn-secondary">🔩 К запчастям</a>
+    </div>
+</div>
+
+<form method="get" action="/catalog/works" class="filters">
+    <div class="filter-row">
+        <label>Поиск
+            <input type="text" name="search" value="{{ filters.search }}"
+                   placeholder="Название / код" class="filter-input" style="min-width: 250px;">
+        </label>
+        <label>Модель
+            <select name="model" class="filter-input">
+                <option value="">Все</option>
+                {% for m in models %}
+                <option value="{{ m }}" {% if filters.model == m %}selected{% endif %}>{{ m }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Сортировка
+            <select name="sort" class="filter-input">
+                <option value="name" {% if filters.sort == "name" %}selected{% endif %}>По названию</option>
+                <option value="norm" {% if filters.sort == "norm" %}selected{% endif %}>По н/ч</option>
+                <option value="price" {% if filters.sort == "price" %}selected{% endif %}>По цене</option>
+            </select>
+        </label>
+        <button type="submit" class="btn-primary">Найти</button>
+        <a href="/catalog/works" class="btn-secondary">Сбросить</a>
+    </div>
+</form>
+
+<p class="results-info">Найдено: <b>{{ total }}</b> работ. Страница {{ page }} / {{ pages }}.</p>
+
+{% if items %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Код</th>
+            <th>Название</th>
+            <th>Модель</th>
+            <th>Н/ч</th>
+            <th>Цена (₽)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for w in items %}
+        <tr>
+            <td><code>{{ w.code[:30] }}</code></td>
+            <td>{{ w.name[:60] }}</td>
+            <td>{{ w.model or "—" }}</td>
+            <td>{{ w.norm_hours }}</td>
+            <td>{{ w.price or 0 }} ₽</td>
+            <td class="actions">
+                <a href="/catalog/works/{{ w.code }}" class="btn-icon" title="Открыть">✏️</a>
+                <a href="/catalog/works/{{ w.code }}/delete" class="btn-icon btn-icon-danger"
+                   title="Удалить" onclick="return confirm('Удалить работу?')">🗑</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if pages > 1 %}
+<div class="pagination">
+    {% if page > 1 %}
+    <a href="?{{ query_string }}page={{ page - 1 }}" class="btn-secondary">◀️ Назад</a>
+    {% endif %}
+    <span>Стр. {{ page }} / {{ pages }}</span>
+    {% if page < pages %}
+    <a href="?{{ query_string }}page={{ page + 1 }}" class="btn-secondary">Далее ▶️</a>
+    {% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<div class="empty-state"><p>Ничего не найдено.</p></div>
+{% endif %}
+
+{% endblock %}

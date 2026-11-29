@@ -1,0 +1,67 @@
+﻿{% extends "base.html" %}
+{% block title %}Новый пользователь — СЕРВИС{% endblock %}
+{% block topbar_title %}Новый пользователь{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">➕ Новый пользователь</h1>
+    <a href="/users" class="btn-secondary">◀️ К списку</a>
+</div>
+
+{% if error %}<div class="alert alert-error">❌ {{ error }}</div>{% endif %}
+
+<form method="post" action="/users/new" class="edit-form">
+    <div class="form-section">
+        <h2 class="section-title">📋 Данные</h2>
+        <div class="form-grid">
+            <label class="form-group">Логин *
+                <input type="text" name="username" required class="form-input" pattern="[a-zA-Z0-9_]{3,32}" placeholder="например: elena">
+            </label>
+            <label class="form-group">Пароль * (минимум 4 символа)
+                <input type="password" name="password" required minlength="4" class="form-input">
+            </label>
+            <label class="form-group">Роль *
+                <select name="role" required class="form-input" id="role-select">
+                    <option value="manager">📋 Менеджер</option>
+                    <option value="master">🔧 Мастер</option>
+                    <option value="elena">🧾 Елена (заказ-наряды)</option>
+                    <option value="owner">👑 Владелец</option>
+                </select>
+            </label>
+            <label class="form-group" id="linked-wrap">Привязка к MAX user_id
+                <input type="number" name="linked_user_id" class="form-input" placeholder="только для мастера">
+            </label>
+            <label class="form-group" id="name-wrap">Имя и фамилия (для мастера)
+                <input type="text" name="master_name" class="form-input" placeholder="Иван Петров">
+            </label>
+            <label class="form-group" id="phone-wrap">Телефон (для мастера)
+                <input type="text" name="master_phone" class="form-input" placeholder="+7...">
+            </label>
+        </div>
+        <p class="form-hint">
+            <b>Мастер:</b> нужна привязка к MAX user_id (мастер видит только свои записи).<br>
+            <b>Елена:</b> видит завершённые записи с работами/запчастями/ценами и формирует заказ-наряды (привязка не нужна).<br>
+            Для менеджера и владельца привязку оставьте пустой.
+        </p>
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn-primary">💾 Создать</button>
+        <a href="/users" class="btn-secondary">Отмена</a>
+    </div>
+</form>
+
+<script>
+(function(){
+  const roleSelect = document.getElementById('role-select');
+  function toggleLinked(){
+    const wrap = document.getElementById('linked-wrap');
+    const nameWrap = document.getElementById('name-wrap');
+    const phoneWrap = document.getElementById('phone-wrap');
+    const input = wrap.querySelector('input');
+    if (roleSelect.value === 'master') { wrap.style.display=''; nameWrap.style.display=''; phoneWrap.style.display=''; }
+    else { wrap.style.display='none'; nameWrap.style.display='none'; phoneWrap.style.display='none'; input.value=''; }
+  }
+  roleSelect.addEventListener('change', toggleLinked);
+  toggleLinked();
+})();
+</script>
+{% endblock %}

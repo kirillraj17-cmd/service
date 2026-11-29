@@ -1,0 +1,27 @@
+﻿{% extends "base.html" %}
+{% block title %}Новая работа — СЕРВИС{% endblock %}
+{% block topbar_title %}Новая работа{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">➕ Новая работа</h1>
+    <a href="/catalog/works" class="btn-secondary">◀️ К работам</a>
+</div>
+{% if error %}<div class="alert alert-error">❌ {{ error }}</div>{% endif %}
+<form method="post" action="/catalog/works/new" class="edit-form">
+    <div class="form-section">
+        <h2 class="section-title">📋 Данные работы</h2>
+        <div class="form-grid">
+            <label class="form-group" style="grid-column:1 / -1;">Название *<input type="text" name="name" value="{{ (form.name if form else '') }}" class="form-input" required></label>
+            <label class="form-group">Модель<input type="text" name="model" value="{{ (form.model if form else '') }}" class="form-input" placeholder="Общая"></label>
+            <label class="form-group">Нормо-часы<input type="number" step="0.1" name="norm_hours" value="{{ (form.norm_hours if form else 0) }}" class="form-input"></label>
+            <label class="form-group">Цена (₽)<input type="number" name="price" value="{{ (form.price if form else 0) }}" class="form-input"></label>
+            <label class="form-group">Категория<input type="text" name="category" value="{{ (form.category if form else '') }}" class="form-input"></label>
+        </div>
+        <p class="form-hint">💰 Цена работы задаётся отдельно (отдельная графа) и хранится в каталоге.</p>
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn-primary">💾 Создать</button>
+        <a href="/catalog/works" class="btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}

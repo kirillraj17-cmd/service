@@ -1,0 +1,27 @@
+﻿{% extends "base.html" %}
+{% block title %}Новая запчасть — СЕРВИС{% endblock %}
+{% block topbar_title %}Новая запчасть{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">➕ Новая запчасть</h1>
+    <a href="/catalog/parts" class="btn-secondary">◀️ К запчастям</a>
+</div>
+{% if error %}<div class="alert alert-error">❌ {{ error }}</div>{% endif %}
+<form method="post" action="/catalog/parts/new" class="edit-form">
+    <div class="form-section">
+        <h2 class="section-title">📋 Данные запчасти</h2>
+        <div class="form-grid">
+            <label class="form-group">Артикул *<input type="text" name="article" value="{{ (form.article if form else '') }}" class="form-input" required></label>
+            <label class="form-group">Модель (category)<input type="text" name="category" value="{{ (form.category if form else '') }}" class="form-input"></label>
+            <label class="form-group" style="grid-column:1 / -1;">Название *<input type="text" name="name" value="{{ (form.name if form else '') }}" class="form-input" required></label>
+            <label class="form-group">Категория запчасти (part_category)<input type="text" name="part_category" value="{{ (form.part_category if form else '') }}" class="form-input"></label>
+            <label class="form-group">Цена (₽)<input type="number" name="price" value="{{ (form.price if form else 0) }}" class="form-input"></label>
+            <label class="form-group">Остаток (шт)<input type="number" name="stock" value="{{ (form.stock if form else 0) }}" class="form-input"></label>
+        </div>
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn-primary">💾 Создать</button>
+        <a href="/catalog/parts" class="btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}

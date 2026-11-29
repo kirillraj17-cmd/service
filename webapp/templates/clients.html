@@ -1,0 +1,65 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Клиенты — СЕРВИС{% endblock %}
+{% block topbar_title %}👥 Клиенты{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">👥 Клиенты</h1>
+    <a href="/clients/export" class="btn-primary">📥 Экспорт в Excel</a>
+</div>
+
+<form method="get" action="/clients" class="filters cardish">
+    <div class="filter-row">
+        <label>Поиск <input type="text" name="search" value="{{ filters.search }}" placeholder="Имя / телефон" class="filter-input"></label>
+        <label>Сортировка
+            <select name="sort" class="filter-input">
+                <option value="name" {% if filters.sort == "name" %}selected{% endif %}>По имени</option>
+                <option value="revenue" {% if filters.sort == "revenue" %}selected{% endif %}>По выручке</option>
+                <option value="bookings" {% if filters.sort == "bookings" %}selected{% endif %}>По кол-ву записей</option>
+                <option value="date" {% if filters.sort == "date" %}selected{% endif %}>По дате добавления</option>
+            </select>
+        </label>
+        <button type="submit" class="btn-primary">Применить</button>
+        <a href="/clients" class="btn-secondary">Сбросить</a>
+    </div>
+</form>
+
+<p class="results-info">Всего: <b>{{ total }}</b> клиентов · страница {{ page }} / {{ pages }}</p>
+
+{% if items %}
+<div class="table-wrap">
+<table class="table nice-table">
+    <thead>
+        <tr><th>ФИО</th><th>Телефон</th><th>Техника</th><th>Записей</th><th>Выручка</th><th>Действия</th></tr>
+    </thead>
+    <tbody>
+        {% for c in items %}
+        <tr>
+            <td><a href="/clients/{{ c.phone }}" class="link-strong">{{ c.full_name }}</a></td>
+            <td>{{ c.phone }}</td>
+            <td>{{ c.vehicle_type or "—" }}</td>
+            <td>{{ c.bookings_count }}</td>
+            <td><b>{% if c.revenue %}{{ c.revenue }} ₽{% else %}—{% endif %}</b></td>
+            <td class="actions">
+                <a href="/clients/{{ c.phone }}" class="btn-secondary btn-sm">👁 Карточка</a>
+                <a href="/clients/{{ c.phone }}/delete" class="btn-icon btn-icon-danger" onclick="return confirm('Удалить клиента {{ c.full_name }} и ВСЕ его записи?')" title="Удалить">🗑</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% if pages > 1 %}
+<div class="pagination">
+    {% if page > 1 %}<a href="?{{ query_string }}page={{ page - 1 }}" class="btn-secondary">◀️ Назад</a>{% endif %}
+    <span>Стр. {{ page }} / {{ pages }}</span>
+    {% if page < pages %}<a href="?{{ query_string }}page={{ page + 1 }}" class="btn-secondary">Далее ▶️</a>{% endif %}
+</div>
+{% endif %}
+{% else %}
+<div class="empty-state"><p>Клиентов не найдено.</p></div>
+{% endif %}
+
+{% endblock %}

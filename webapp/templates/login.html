@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — СЕРВИС</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-body">
+    <div class="login-card">
+        <div class="login-logo">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M12 22V12M3 7l9 5 9-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <h1 class="login-title">СЕРВИС</h1>
+        <p class="login-sub">Вход в админ-панель</p>
+
+        {% if error %}
+        <div class="alert alert-error">❌ Неверный логин или пароль</div>
+        {% endif %}
+
+        <form method="post" action="/login" class="login-form">
+            <input type="text" name="username" placeholder="Логин"
+                   autofocus required autocomplete="username" class="input-password">
+            <input type="password" name="password" placeholder="Пароль"
+                   required autocomplete="current-password" class="input-password">
+            <button type="submit" class="btn-primary">Войти →</button>
+        </form>
+    </div>
+</body>
+</html>

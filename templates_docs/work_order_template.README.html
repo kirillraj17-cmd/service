@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Шаблон заказ-наряда (СЕРВИС)</title>
+</head>
+<body>
+<!--
+  Пользовательский шаблон заказ-наряда.
+  Скопируйте/замените этот файл своим шаблоном (HTML) и сохраните как:
+    C:\servicebot_m\templates_docs\work_order_template.html
+
+  При завершении ремонта (и при формировании заказ-наряда) система подставит данные
+  вместо плейсхолдеров {{...}} и сохранит готовый заказ-наряд в:
+    C:\servicebot_m\data\work_orders\work_order_<ID>.html
+
+  Доступные плейсхолдеры:
+    {{order_no}} {{generated_at}}
+    {{client_name}} {{client_phone}} {{vehicle}} {{service_type}}
+    {{booking_dt}} {{master_name}} {{mileage}} {{status}}
+    {{works_rows}}  — готовые строки <tr> для таблицы работ (колонки: №, работа, стоимость)
+    {{parts_rows}}  — готовые строки <tr> для таблицы запчастей (№, артикул, название, кол-во, цена, сумма)
+    {{works_total}} {{parts_total}} {{grand_total}}
+    {{comment}} {{manager_comment}}
+
+  Если этот файл оставить без изменений или удалить — будет использован встроенный шаблон.
+-->
+<p>Положите сюда свой HTML-шаблон заказ-наряда под именем <b>work_order_template.html</b> (см. комментарий в исходнике этого файла).</p>
+</body>
+</html>

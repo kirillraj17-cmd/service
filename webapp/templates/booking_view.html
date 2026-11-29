@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Запись #{{ b.id }} — просмотр — СЕРВИС{% endblock %}
+{% block topbar_title %}Запись #{{ b.id }}{% endblock %}
+
+{% block content %}
+{% set total_price = (b.price_service or 0) + (b.price_parts or 0) %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">📋 Запись #{{ b.id }}</h1>
+        <p class="page-subtitle">{{ b.work_order_open_date_display or b.booking_date_display or b.booking_date }} · {{ b.full_name or "—" }}</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        {% if user.role in ('owner','manager','elena') %}
+        <a href="/bookings/{{ b.id }}/work-order/generate?type=regular" class="btn-primary">🧾 Заказ-наряд</a>
+        <a href="/bookings/{{ b.id }}/work-order/generate?type=warranty" class="btn-secondary">🛡 Заказ-наряд по гарантии</a>
+        {% endif %}
+        {% if user.role != 'elena' %}
+        <a href="/bookings/{{ b.id }}/edit" class="btn-secondary">✏️ Редактировать</a>
+        {% endif %}
+        <a href="/bookings" class="btn-secondary">◀️ К списку</a>
+    </div>
+</div>
+
+{% if success %}<div class="alert alert-success">✅ Действие выполнено</div>{% endif %}
+{% if error %}<div class="alert alert-error">❌ {{ error }}</div>{% endif %}
+
+<div class="cards-grid" style="margin-bottom:18px;">
+    <div class="card card-blue"><div class="card-label">Статус</div><div class="card-value" style="font-size:18px;">
+        {% if b.status == "confirmed" %}⏳ Ожидает
+        {% elif b.status == "approved" %}✅ Подтверждена
+        {% elif b.status == "in_progress" %}🛠 В работе
+        {% elif b.status == "completed" %}🏁 Завершена
+        {% elif b.status == "cancelled" %}❌ Отменена
+        {% else %}{{ b.status }}{% endif %}
+    </div></div>
+    <div class="card"><div class="card-label">Работы</div><div class="card-value">{{ b.price_service or 0 }} <span class="unit">₽</span></div></div>
+    <div class="card"><div class="card-label">Запчасти</div><div class="card-value">{{ b.price_parts or 0 }} <span class="unit">₽</span></div></div>
+    <div class="card card-revenue"><div class="card-label">Итого</div><div class="card-value">{{ total_price }} <span class="unit">₽</span></div></div>
+</div>
+
+<div class="form-section">
+    <h2 class="section-title">👤 Клиент</h2>
+    <div class="detail-grid">
+        <div class="detail-item"><div class="detail-label">ФИО</div><div class="detail-value">{{ b.full_name or "—" }}</div></div>
+        <div class="detail-item"><div class="detail-label">Телефон</div><div class="detail-value">{{ b.phone or "—" }}</div></div>
+    </div>
+</div>
+
+<div class="form-section">
+    <h2 class="section-title">🚗 Техника</h2>
+    <div class="detail-grid">
+        <div class="detail-item"><div class="detail-label">Тип техники</div><div class="detail-value">{{ b.vehicle_type or "—" }}</div></div>
+        <div class="detail-item"><div class="detail-label">Модель</div><div class="detail-value">{{ b.vehicle_model or "—" }}</div></div>
+        <div class="detail-item"><div class="detail-label">Год техники</div><div class="detail-value">{{ b.vehicle_year or "—" }}</div></div>
+        <div class="detail-item"><div class="detail-label">Гарантия</div><div class="detail-value">{% if b.is_warranty %}Да{% else %}Нет{% endif %}</div></div>
+        <div class="detail-item"><div class="detail-label">VIN</div><div class="detail-value">{{ b.vin or "—" }}</div></div>
+        <div class="detail-item"><div class="detail-label">№ Двигателя</div><div class="detail-value">{{ b.engine_no or "—" }}</div></div>
+        <div class="detail-item"><div class="detail-label">Форма оплаты</div><div class="detail-value">{{ b.payment_form or "—" }}</div></div>
+        <div class="detail-item"><div class="detail-label">Дата открытия заказ-наряда</div><div class="detail-value">{{ b.work_order_open_date_display or b.booking_date_display or "—" }}</div></div>
+        <div class="detail-item"><div class="detail-label">Дата закрытия заказ-наряда</div><div class="detail-value">{{ b.work_order_close_date_display or "—" }}</div></div>
+        <div class="detail-item"><div class="detail-label">Услуга</div><div class="detail-value">{{ b.service_type or "—" }}</div></div>
+        <div class="detail-item"><div class="detail-label">Мастер</div><div class="detail-value">{{ b.master_name or "— не назначен —" }}</div></div>
+        <div class="detail-item"><div class="detail-label">Пробег</div><div class="detail-value">{% if b.mileage %}{{ b.mileage }} км{% else %}—{% endif %}</div></div>
+    </div>
+</div>
+
+<div class="form-section">
+    <h2 class="section-title">🛠 Работы</h2>
+    {% if b.work_items %}
+    <div class="table-wrap" style="box-shadow:none;">
+        <table class="table nice-table">
+            <thead><tr><th>Работа</th><th style="width:110px;">н/ч</th><th style="width:150px;">Стоимость н/ч</th><th style="width:140px;">Сумма</th></tr></thead>
+            <tbody>
+                {% for w in b.work_items %}
+                {% set hr = w.hour_rate or b.default_hour_rate or 0 %}
+                {% set ws = w.price or 0 %}
+                {% set nh = (ws / hr) if hr and ws else 0 %}
+                <tr>
+                    <td>{{ w.name }}</td>
+                    <td>{% if nh %}{{ ("%.3f"|format(nh)).rstrip('0').rstrip('.') }}{% else %}—{% endif %}</td>
+                    <td>{% if hr %}{{ hr }} ₽{% else %}—{% endif %}</td>
+                    <td><b>{{ ws }} ₽</b></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot><tr><td colspan="3" style="text-align:right;"><b>Итого по работам</b></td><td><b>{{ b.price_service or 0 }} ₽</b></td></tr></tfoot>
+        </table>
+    </div>
+    {% else %}
+    <p class="muted">Работы не указаны.</p>
+    {% endif %}
+</div>
+
+<div class="form-section">
+    <h2 class="section-title">🔩 Запчасти</h2>
+    {% if b.part_line_items %}
+    <div class="table-wrap" style="box-shadow:none;">
+        <table class="table nice-table">
+            <thead><tr><th>Артикул</th><th>Название</th><th>Кол-во</th><th>Цена за шт</th><th>Сумма</th></tr></thead>
+            <tbody>
+                {% for p in b.part_line_items %}
+                <tr>
+                    <td><code>{{ p.article }}</code></td>
+                    <td>{{ p.name or "—" }}</td>
+                    <td>{{ p.qty or 1 }}</td>
+                    <td>{{ p.price or 0 }} ₽</td>
+                    <td><b>{{ (p.price or 0) * (p.qty or 1) }} ₽</b></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot><tr><td colspan="4" style="text-align:right;"><b>Итого по запчастям</b></td><td><b>{{ b.price_parts or 0 }} ₽</b></td></tr></tfoot>
+        </table>
+    </div>
+    {% else %}
+    <p class="muted">Запчасти не указаны.</p>
+    {% endif %}
+
+    {% if user.role != 'elena' %}
+    <div style="margin-top:14px;">
+        <div class="detail-item detail-item-wide"><div class="detail-label">Комментарий от менеджера</div><div class="detail-value">{{ b.manager_comment or "—" }}</div></div>
+    </div>
+    {% endif %}
+</div>
+
+{% if user.role != 'elena' and b.comment and b.comment != '-' %}
+<div class="form-section">
+    <h2 class="section-title">💬 Комментарий клиента</h2>
+    <div class="detail-value">{{ b.comment }}</div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Выручка — {{ data.label }} — СЕРВИС{% endblock %}
+{% block topbar_title %}💰 Выручка за период{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">💰 Выручка сервиса — {{ data.label }}</h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="/dashboard" class="btn-secondary">◀️ К дашборду</a>
+        <a href="/analytics" class="btn-secondary">📈 Аналитика</a>
+    </div>
+</div>
+
+<!-- Переключатель периода -->
+<div class="form-section" style="padding:16px 20px;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="card-label" style="margin:0 8px 0 0;">Период:</span>
+        <a href="/dashboard/revenue?period=day" class="{% if data.period == 'day' %}btn-primary{% else %}btn-secondary{% endif %}">День</a>
+        <a href="/dashboard/revenue?period=month" class="{% if data.period == 'month' %}btn-primary{% else %}btn-secondary{% endif %}">Месяц</a>
+        <a href="/dashboard/revenue?period=year" class="{% if data.period == 'year' %}btn-primary{% else %}btn-secondary{% endif %}">Год</a>
+        <span class="form-hint" style="margin:0 0 0 8px;">{{ data.date_from }} — {{ data.date_to }}</span>
+    </div>
+</div>
+
+<!-- Итоги -->
+<div class="cards-grid">
+    <div class="card card-revenue">
+        <div class="card-label">💰 Общая выручка</div>
+        <div class="card-value">{{ data.revenue }} <span class="unit">{{ data.currency }}</span></div>
+        <div class="card-sub">завершённых записей: {{ data.total_cnt }}</div>
+    </div>
+    <div class="card card-green">
+        <div class="card-label">🛠 Работы</div>
+        <div class="card-value">{{ data.service_rev }} <span class="unit">{{ data.currency }}</span></div>
+    </div>
+    <div class="card card-blue">
+        <div class="card-label">🔩 Запчасти</div>
+        <div class="card-value">{{ data.parts_rev }} <span class="unit">{{ data.currency }}</span></div>
+    </div>
+    <div class="card">
+        <div class="card-label">💳 Средний чек</div>
+        <div class="card-value">{{ data.avg_check }} <span class="unit">{{ data.currency }}</span></div>
+    </div>
+</div>
+
+<!-- Разбивка по мастерам -->
+<div class="chart-block">
+    <h2 class="section-title">🧑‍🔧 Кто что делал (по мастерам)</h2>
+    {% if data.masters %}
+        {% for m in data.masters %}
+        <div class="form-section" style="margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+                <div>
+                    <h3 style="margin:0;font-size:16px;">
+                        {% if m.master_id %}
+                        <a href="/dashboard/master/{{ m.master_id }}?period={{ data.period }}" style="text-decoration:none;color:var(--accent);">{{ m.master_name }}</a>
+                        {% else %}
+                        {{ m.master_name }}
+                        {% endif %}
+                    </h3>
+                    <div class="form-hint" style="margin:4px 0 0;">Завершённых работ: {{ m.cnt }} · Выручка: <b>{{ m.revenue }} {{ data.currency }}</b> (работы {{ m.service_rev }}, запчасти {{ m.parts_rev }})</div>
+                </div>
+                {% if m.master_id %}
+                <a href="/dashboard/master/{{ m.master_id }}?period={{ data.period }}" class="btn-secondary">Подробнее →</a>
+                {% endif %}
+            </div>
+
+            {% if m.bookings %}
+            <div class="table-wrap" style="box-shadow:none;margin:0;">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Дата</th>
+                            <th>Клиент</th>
+                            <th>Услуга / Техника</th>
+                            <th>Что сделано</th>
+                            <th>Сумма</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for b in m.bookings %}
+                        <tr>
+                            <td><a href="/bookings/{{ b.id }}">#{{ b.id }}</a></td>
+                            <td>{{ b.booking_date }} {{ b.booking_time }}</td>
+                            <td><b>{{ b.full_name }}</b><br><span style="font-size:12px;color:var(--text-muted);">{{ b.phone }}</span></td>
+                            <td>{{ b.service_type }}<br><span style="font-size:12px;color:var(--text-muted);">{{ b.vehicle_type }}{% if b.vehicle_model %} {{ b.vehicle_model }}{% endif %}</span></td>
+                            <td style="max-width:360px;white-space:normal;">
+                                {% if b.work_done and b.work_done != '-' %}<div><b>Работы:</b> {{ b.work_done }}</div>{% endif %}
+                                {% if b.parts_used and b.parts_used != '-' %}<div><b>Запчасти:</b> {{ b.parts_used }}</div>{% endif %}
+                                {% if (not b.work_done or b.work_done == '-') and (not b.parts_used or b.parts_used == '-') %}<span style="color:var(--text-soft);">—</span>{% endif %}
+                            </td>
+                            <td><b>{{ b.total }} {{ data.currency }}</b><br><span style="font-size:12px;color:var(--text-muted);">{{ b.price_service }} + {{ b.price_parts }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="form-hint">Нет завершённых работ в этом периоде.</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state"><p>За выбранный период завершённых работ нет.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

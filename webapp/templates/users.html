@@ -1,0 +1,47 @@
+﻿{% extends "base.html" %}
+{% block title %}Пользователи — СЕРВИС{% endblock %}
+{% block topbar_title %}Пользователи{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">👥 Пользователи веб-панели</h1>
+    <a href="/users/new" class="btn-primary">➕ Добавить пользователя</a>
+</div>
+
+{% if success %}<div class="alert alert-success">✅ Готово</div>{% endif %}
+{% if error %}<div class="alert alert-error">❌ {{ error }}</div>{% endif %}
+
+{% if users %}
+<div class="table-wrap">
+<table class="table nice-table">
+    <thead>
+        <tr><th>Логин</th><th>Роль</th><th>Привязка (MAX user_id)</th><th>Статус</th><th>Создан</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for u in users %}
+        <tr>
+            <td><b>{{ u.username }}</b></td>
+            <td>
+                {% if u.role == "owner" %}<span class="badge badge-yellow">👑 Владелец</span>
+                {% elif u.role == "manager" %}<span class="badge badge-blue">📋 Менеджер</span>
+                {% elif u.role == "master" %}<span class="badge badge-green">🔧 Мастер</span>
+                {% elif u.role == "elena" %}<span class="badge badge-green">🧾 Елена (заказ-наряды)</span>
+                {% else %}<span class="badge">{{ u.role }}</span>{% endif %}
+            </td>
+            <td>{{ u.linked_user_id or "—" }}</td>
+            <td>{% if u.is_active %}<span class="badge badge-green">🟢 Активен</span>{% else %}<span class="badge badge-gray">⚪ Отключён</span>{% endif %}</td>
+            <td>{{ u.created_at[:10] if u.created_at else "—" }}</td>
+            <td class="actions">
+                <a href="/users/{{ u.id }}" class="btn-icon" title="Открыть">✏️</a>
+                {% if u.id != user.id %}
+                <a href="/users/{{ u.id }}/delete" class="btn-icon btn-icon-danger" onclick="return confirm('Удалить пользователя {{ u.username }}?')" title="Удалить">🗑</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty-state"><p>Пользователей нет.</p></div>
+{% endif %}
+{% endblock %}

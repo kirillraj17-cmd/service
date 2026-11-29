@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Мастера — СЕРВИС{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">👷 Мастера</h1>
+</div>
+
+{% if success %}
+<div class="alert alert-success">✅ Готово</div>
+{% endif %}
+{% if error %}
+<div class="alert alert-error">❌ {{ error }}</div>
+{% endif %}
+
+<!-- Добавить мастера -->
+<p class="form-hint">Добавление мастера — через раздел <a href="/users">Пользователи</a>.</p>
+
+<!-- Список мастеров -->
+{% if masters %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Статус</th>
+            <th>ID</th>
+            <th>Имя</th>
+            <th>Телефон</th>
+            <th>Заработок сегодня</th>
+            <th>За месяц</th>
+            <th>Всего</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in masters %}
+        <tr>
+            <td>
+                {% if m.is_active %}<span class="badge badge-green">🟢 Активен</span>
+                {% else %}<span class="badge badge-gray">⚪ Неактивен</span>{% endif %}
+            </td>
+            <td>{{ m.user_id }}</td>
+            <td>{{ m.name }}</td>
+            <td>{{ m.phone or "—" }}</td>
+            <td>{% if m.earn_today %}{{ m.earn_today }} ₽{% else %}—{% endif %}</td>
+            <td>{% if m.earn_month %}{{ m.earn_month }} ₽{% else %}—{% endif %}</td>
+            <td>{% if m.earn_total %}{{ m.earn_total }} ₽{% else %}—{% endif %}</td>
+            <td class="actions">
+                <a href="/masters/{{ m.user_id }}" class="btn-icon" title="Открыть">✏️</a>
+                {% if m.is_active %}
+                <a href="/masters/{{ m.user_id }}/deactivate"
+                   class="btn-icon" title="Деактивировать"
+                   onclick="return confirm('Деактивировать мастера {{ m.name }}?')">🚫</a>
+                {% else %}
+                <a href="/masters/{{ m.user_id }}/activate"
+                   class="btn-icon" title="Активировать">✅</a>
+                {% endif %}
+                <a href="/masters/{{ m.user_id }}/delete"
+                   class="btn-icon btn-icon-danger" title="Удалить"
+                   onclick="return confirm('Удалить мастера {{ m.name }}?')">🗑</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+    <p>Мастеров пока нет. Добавьте первого выше.</p>
+</div>
+{% endif %}
+
+{% endblock %}

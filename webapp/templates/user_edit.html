@@ -1,0 +1,59 @@
+﻿{% extends "base.html" %}
+{% block title %}Пользователь {{ u.username }} — СЕРВИС{% endblock %}
+{% block topbar_title %}Пользователь{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">✏️ Пользователь: {{ u.username }}</h1>
+    <a href="/users" class="btn-secondary">◀️ К списку</a>
+</div>
+
+{% if success %}<div class="alert alert-success">✅ {{ success }}</div>{% endif %}
+{% if error %}<div class="alert alert-error">❌ {{ error }}</div>{% endif %}
+
+<form method="post" action="/users/{{ u.id }}" class="edit-form">
+    <div class="form-section">
+        <h2 class="section-title">📋 Настройки доступа</h2>
+        <div class="form-grid">
+            <label class="form-group">Логин
+                <input type="text" value="{{ u.username }}" class="form-input" disabled>
+            </label>
+            <label class="form-group">Роль
+                <select name="role" class="form-input" id="role-select">
+                    <option value="manager" {% if u.role=='manager' %}selected{% endif %}>📋 Менеджер</option>
+                    <option value="master" {% if u.role=='master' %}selected{% endif %}>🔧 Мастер</option>
+                    <option value="elena" {% if u.role=='elena' %}selected{% endif %}>🧾 Елена (заказ-наряды)</option>
+                    <option value="owner" {% if u.role=='owner' %}selected{% endif %}>👑 Владелец</option>
+                </select>
+            </label>
+            <label class="form-group" id="linked-wrap">Привязка к MAX user_id
+                <input type="number" name="linked_user_id" value="{{ u.linked_user_id or '' }}" class="form-input" placeholder="только для мастера">
+            </label>
+            <label class="form-group">Статус
+                <select name="is_active" class="form-input">
+                    <option value="1" {% if u.is_active %}selected{% endif %}>🟢 Активен</option>
+                    <option value="0" {% if not u.is_active %}selected{% endif %}>⚪ Отключён</option>
+                </select>
+            </label>
+        </div>
+        <p class="form-hint"><b>Елена</b> — получает готовые завершённые записи и формирует заказ-наряды. <b>Мастер</b> — требует привязку к MAX user_id.</p>
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn-primary">💾 Сохранить</button>
+        <a href="/users" class="btn-secondary">Отмена</a>
+    </div>
+</form>
+
+<script>
+(function(){
+  const roleSelect = document.getElementById('role-select');
+  function toggleLinked(){
+    const wrap = document.getElementById('linked-wrap');
+    const input = wrap.querySelector('input');
+    if (roleSelect.value === 'master') { wrap.style.display=''; }
+    else { wrap.style.display='none'; input.value=''; }
+  }
+  roleSelect.addEventListener('change', toggleLinked);
+  toggleLinked();
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль — СЕРВИС{% endblock %}
+
+{% block content %}
+<h1 class="page-title">👤 Мой профиль</h1>
+
+{% if success %}
+<div class="alert alert-success">✅ {{ success }}</div>
+{% endif %}
+{% if error %}
+<div class="alert alert-error">❌ {{ error }}</div>
+{% endif %}
+
+<div class="form-section">
+    <h2 class="section-title">📋 Информация</h2>
+    <div class="form-grid">
+        <div class="form-group">
+            Логин
+            <input type="text" value="{{ user.username }}" class="form-input" disabled>
+        </div>
+        <div class="form-group">
+            Роль
+            <input type="text" value="
+                {% if user.role == 'owner' %}👑 Владелец
+                {% elif user.role == 'manager' %}🧰 Менеджер
+                {% elif user.role == 'master' %}🔧 Мастер
+                {% endif %}" class="form-input" disabled>
+        </div>
+        {% if user.linked_user_id %}
+        <div class="form-group">
+            Привязан к user_id (MAX)
+            <input type="text" value="{{ user.linked_user_id }}" class="form-input" disabled>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<form method="post" action="/profile/password" class="edit-form">
+    <div class="form-section">
+        <h2 class="section-title">🔐 Смена пароля</h2>
+        <div class="form-group">
+            Текущий пароль
+            <input type="password" name="current_password" required
+                   autocomplete="current-password" class="form-input">
+        </div>
+        <div class="form-group">
+            Новый пароль (минимум 4 символа)
+            <input type="password" name="new_password" required
+                   minlength="4" autocomplete="new-password" class="form-input">
+        </div>
+        <div class="form-group">
+            Повторите новый пароль
+            <input type="password" name="confirm_password" required
+                   minlength="4" autocomplete="new-password" class="form-input">
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn-primary">💾 Сменить пароль</button>
+    </div>
+</form>
+
+{% endblock %}

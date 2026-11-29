@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}{{ master.name }} — СЕРВИС{% endblock %}
+{% block topbar_title %}👷 Мастер{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">👷 {{ master.name }}</h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="/masters" class="btn-secondary">◀️ К мастерам</a>
+        <a href="/bookings?master_id={{ master.user_id }}" class="btn-secondary">📅 Записи мастера</a>
+    </div>
+</div>
+
+{% if success %}
+<div class="alert alert-success">✅ Изменения сохранены</div>
+{% endif %}
+{% if error %}
+<div class="alert alert-error">❌ {{ error }}</div>
+{% endif %}
+
+<!-- Инфо -->
+<div class="cards-grid">
+    <div class="card">
+        <div class="card-label">🆔 user_id</div>
+        <div class="card-value" style="font-size:22px;">{{ master.user_id }}</div>
+    </div>
+    <div class="card">
+        <div class="card-label">📞 Телефон</div>
+        <div class="card-value" style="font-size:20px;">{{ master.phone or "—" }}</div>
+    </div>
+    <div class="card {% if master.is_active %}card-green{% else %}card-red{% endif %}">
+        <div class="card-label">Статус</div>
+        <div class="card-value" style="font-size:20px;">
+            {% if master.is_active %}🟢 Активен{% else %}⚪ Неактивен{% endif %}
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-label">📊 Всего / Завершено</div>
+        <div class="card-value" style="font-size:20px;">{{ stats.total }} / {{ stats.completed }}</div>
+        <div class="card-sub">выручка: {{ stats.revenue }} ₽</div>
+    </div>
+</div>
+
+<!-- Заработок -->
+<h2 class="section-title">💰 Заработок ({{ percent }}% от работ)</h2>
+<div class="cards-grid">
+    <div class="card card-revenue">
+        <div class="card-label">📅 Сегодня</div>
+        <div class="card-value">{{ earnings.today_earn }} <span class="unit">₽</span></div>
+        <div class="card-sub">из {{ earnings.today_works }} ₽ работ ({{ earnings.today_completed }} закр.)</div>
+    </div>
+    <div class="card card-revenue">
+        <div class="card-label">📆 За месяц</div>
+        <div class="card-value">{{ earnings.month_earn }} <span class="unit">₽</span></div>
+        <div class="card-sub">из {{ earnings.month_works }} ₽ работ ({{ earnings.month_completed }} закр.)</div>
+    </div>
+    <div class="card card-revenue">
+        <div class="card-label">📅 За год</div>
+        <div class="card-value">{{ earnings.year_earn }} <span class="unit">₽</span></div>
+        <div class="card-sub">из {{ earnings.year_works }} ₽ работ</div>
+    </div>
+    <div class="card card-revenue">
+        <div class="card-label">💼 Всего</div>
+        <div class="card-value">{{ earnings.total_earn }} <span class="unit">₽</span></div>
+        <div class="card-sub">из {{ earnings.total_works }} ₽ работ</div>
+    </div>
+</div>
+
+<!-- Редактирование -->
+<div class="form-section">
+    <h2 class="section-title">✏️ Редактировать мастера</h2>
+    <form method="post" action="/masters/{{ master.user_id }}/update" class="edit-form">
+        <div class="form-grid">
+            <label class="form-group">
+                Имя
+                <input type="text" name="name" value="{{ master.name or '' }}" class="form-input" required>
+            </label>
+            <label class="form-group">
+                Телефон
+                <input type="text" name="phone" value="{{ master.phone or '' }}" class="form-input" placeholder="+7...">
+            </label>
+            <label class="form-group">
+                Статус
+                <select name="is_active" class="form-input">
+                    <option value="1" {% if master.is_active %}selected{% endif %}>🟢 Активен</option>
+                    <option value="0" {% if not master.is_active %}selected{% endif %}>⚪ Неактивен</option>
+                </select>
+            </label>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">💾 Сохранить</button>
+            <a href="/masters" class="btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>
+
+<!-- Действия -->
+<div class="form-section">
+    <h2 class="section-title">⚙️ Действия</h2>
+    <div class="form-actions">
+        {% if master.is_active %}
+        <a href="/masters/{{ master.user_id }}/deactivate" class="btn-secondary" onclick="return confirm('Деактивировать мастера?')">🚫 Деактивировать</a>
+        {% else %}
+        <a href="/masters/{{ master.user_id }}/activate" class="btn-primary" onclick="return confirm('Активировать мастера?')">✅ Активировать</a>
+        {% endif %}
+        <a href="/masters/{{ master.user_id }}/delete" class="btn-danger" onclick="return confirm('Удалить мастера полностью?')">🗑 Удалить</a>
+    </div>
+</div>
+
+{% endblock %}
