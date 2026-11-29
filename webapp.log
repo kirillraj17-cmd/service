@@ -1,0 +1,591 @@
+[2026-11-17 09:56:16] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 09:56:16] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 09:56:16] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 09:56:16] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 09:56:16] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 09:56:16] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 09:56:17] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 11:59:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 11:59:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 11:59:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 11:59:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 11:59:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 11:59:43] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 11:59:45] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 13:36:06] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 13:36:06] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 13:36:06] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 13:36:06] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 13:36:06] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 13:36:06] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 13:36:07] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 13:51:05] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 13:51:05] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 13:51:05] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 13:51:05] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 13:51:05] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 13:51:05] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 13:51:06] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 15:12:28] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-17 15:15:05] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-17 15:23:31] [ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000002A4BFBC52B0>
+[2026-11-17 15:35:00] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 15:35:00] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 15:35:00] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 15:35:00] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 15:35:00] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 15:35:00] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 15:35:03] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 15:35:38] [INFO] core.infrastructure.adapters.legacy_sync_hook: [legacy_sync_hook] OrderSyncService инициализирован
+[2026-11-17 15:35:49] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-17 15:48:12] [ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x00000289AD461400>
+[2026-11-17 15:58:31] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 15:58:31] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 15:58:31] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 15:58:31] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 15:58:31] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 15:58:31] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 15:58:32] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 16:08:35] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 16:08:35] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 16:08:35] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 16:08:35] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 16:08:35] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 16:08:35] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 16:08:36] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 16:22:01] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 16:22:01] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 16:22:01] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 16:22:01] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 16:22:01] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 16:22:01] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 16:22:03] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 16:24:43] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-17 16:35:52] [ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000001D6A0A39010>
+[2026-11-17 16:36:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 16:36:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 16:36:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 16:36:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 16:36:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 16:36:37] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 16:36:40] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 16:40:33] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-17 16:42:29] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-17 16:43:31] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-17 16:44:07] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-17 16:44:35] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-17 16:47:56] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-17 16:52:05] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-17 16:54:15] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-17 16:54:23] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-17 16:58:39] [ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000001F00C1957F0>
+[2026-11-17 17:15:35] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 17:15:35] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 17:15:35] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 17:15:35] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 17:15:35] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 17:15:35] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 17:15:37] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 17:24:52] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 17:24:52] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 17:24:52] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 17:24:52] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 17:24:52] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 17:24:52] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 17:24:52] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 17:25:12] [ERROR] webapp.work_orders: [work_orders] generate failed bid=11: file 'C:\servicebot_m\templates_docs\work_order_template.docx' is not a Word file, content type is 'application/vnd.openxmlformats-officedocument.themeManager+xml'
+Traceback (most recent call last):
+  File "c:\servicebot_m\webapp\work_orders.py", line 378, in generate_work_order
+    return _generate_from_template(bid, b, ctx, out_path)
+  File "c:\servicebot_m\webapp\work_orders.py", line 241, in _generate_from_template
+    doc = Document(str(CUSTOM_TEMPLATE))
+  File "C:\Users\orang\AppData\Local\Programs\Python\Python314\Lib\site-packages\docx\api.py", line 30, in Document
+    raise ValueError(tmpl % (docx, document_part.content_type))
+ValueError: file 'C:\servicebot_m\templates_docs\work_order_template.docx' is not a Word file, content type is 'application/vnd.openxmlformats-officedocument.themeManager+xml'
+[2026-11-17 17:25:13] [ERROR] webapp.work_orders: [work_orders] generate failed bid=11: file 'C:\servicebot_m\templates_docs\work_order_template.docx' is not a Word file, content type is 'application/vnd.openxmlformats-officedocument.themeManager+xml'
+Traceback (most recent call last):
+  File "c:\servicebot_m\webapp\work_orders.py", line 378, in generate_work_order
+    return _generate_from_template(bid, b, ctx, out_path)
+  File "c:\servicebot_m\webapp\work_orders.py", line 241, in _generate_from_template
+    doc = Document(str(CUSTOM_TEMPLATE))
+  File "C:\Users\orang\AppData\Local\Programs\Python\Python314\Lib\site-packages\docx\api.py", line 30, in Document
+    raise ValueError(tmpl % (docx, document_part.content_type))
+ValueError: file 'C:\servicebot_m\templates_docs\work_order_template.docx' is not a Word file, content type is 'application/vnd.openxmlformats-officedocument.themeManager+xml'
+[2026-11-17 17:31:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 17:31:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 17:31:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 17:31:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 17:31:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 17:31:37] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 17:31:38] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 17:31:50] [ERROR] webapp.work_orders: [work_orders] generate failed bid=11: file 'C:\servicebot_m\templates_docs\work_order_template.docx' is not a Word file, content type is 'application/vnd.openxmlformats-officedocument.themeManager+xml'
+Traceback (most recent call last):
+  File "c:\servicebot_m\webapp\work_orders.py", line 539, in generate_work_order
+    return _generate_from_template(bid, b, ctx, out_path)
+  File "c:\servicebot_m\webapp\work_orders.py", line 407, in _generate_from_template
+    doc = Document(str(CUSTOM_TEMPLATE))
+  File "C:\Users\orang\AppData\Local\Programs\Python\Python314\Lib\site-packages\docx\api.py", line 30, in Document
+    raise ValueError(tmpl % (docx, document_part.content_type))
+ValueError: file 'C:\servicebot_m\templates_docs\work_order_template.docx' is not a Word file, content type is 'application/vnd.openxmlformats-officedocument.themeManager+xml'
+[2026-11-17 17:31:50] [ERROR] webapp.work_orders: [work_orders] generate failed bid=11: file 'C:\servicebot_m\templates_docs\work_order_template.docx' is not a Word file, content type is 'application/vnd.openxmlformats-officedocument.themeManager+xml'
+Traceback (most recent call last):
+  File "c:\servicebot_m\webapp\work_orders.py", line 539, in generate_work_order
+    return _generate_from_template(bid, b, ctx, out_path)
+  File "c:\servicebot_m\webapp\work_orders.py", line 407, in _generate_from_template
+    doc = Document(str(CUSTOM_TEMPLATE))
+  File "C:\Users\orang\AppData\Local\Programs\Python\Python314\Lib\site-packages\docx\api.py", line 30, in Document
+    raise ValueError(tmpl % (docx, document_part.content_type))
+ValueError: file 'C:\servicebot_m\templates_docs\work_order_template.docx' is not a Word file, content type is 'application/vnd.openxmlformats-officedocument.themeManager+xml'
+[2026-11-17 17:32:19] [ERROR] webapp.work_orders: [work_orders] generate failed bid=8: file 'C:\servicebot_m\templates_docs\work_order_template.docx' is not a Word file, content type is 'application/vnd.openxmlformats-officedocument.themeManager+xml'
+Traceback (most recent call last):
+  File "c:\servicebot_m\webapp\work_orders.py", line 539, in generate_work_order
+    return _generate_from_template(bid, b, ctx, out_path)
+  File "c:\servicebot_m\webapp\work_orders.py", line 407, in _generate_from_template
+    doc = Document(str(CUSTOM_TEMPLATE))
+  File "C:\Users\orang\AppData\Local\Programs\Python\Python314\Lib\site-packages\docx\api.py", line 30, in Document
+    raise ValueError(tmpl % (docx, document_part.content_type))
+ValueError: file 'C:\servicebot_m\templates_docs\work_order_template.docx' is not a Word file, content type is 'application/vnd.openxmlformats-officedocument.themeManager+xml'
+[2026-11-17 17:32:19] [ERROR] webapp.work_orders: [work_orders] generate failed bid=8: file 'C:\servicebot_m\templates_docs\work_order_template.docx' is not a Word file, content type is 'application/vnd.openxmlformats-officedocument.themeManager+xml'
+Traceback (most recent call last):
+  File "c:\servicebot_m\webapp\work_orders.py", line 539, in generate_work_order
+    return _generate_from_template(bid, b, ctx, out_path)
+  File "c:\servicebot_m\webapp\work_orders.py", line 407, in _generate_from_template
+    doc = Document(str(CUSTOM_TEMPLATE))
+  File "C:\Users\orang\AppData\Local\Programs\Python\Python314\Lib\site-packages\docx\api.py", line 30, in Document
+    raise ValueError(tmpl % (docx, document_part.content_type))
+ValueError: file 'C:\servicebot_m\templates_docs\work_order_template.docx' is not a Word file, content type is 'application/vnd.openxmlformats-officedocument.themeManager+xml'
+[2026-11-17 17:32:33] [ERROR] webapp.work_orders: [work_orders] generate failed bid=8: file 'C:\servicebot_m\templates_docs\work_order_template.docx' is not a Word file, content type is 'application/vnd.openxmlformats-officedocument.themeManager+xml'
+Traceback (most recent call last):
+  File "c:\servicebot_m\webapp\work_orders.py", line 539, in generate_work_order
+    return _generate_from_template(bid, b, ctx, out_path)
+  File "c:\servicebot_m\webapp\work_orders.py", line 407, in _generate_from_template
+    doc = Document(str(CUSTOM_TEMPLATE))
+  File "C:\Users\orang\AppData\Local\Programs\Python\Python314\Lib\site-packages\docx\api.py", line 30, in Document
+    raise ValueError(tmpl % (docx, document_part.content_type))
+ValueError: file 'C:\servicebot_m\templates_docs\work_order_template.docx' is not a Word file, content type is 'application/vnd.openxmlformats-officedocument.themeManager+xml'
+[2026-11-17 17:32:33] [ERROR] webapp.work_orders: [work_orders] generate failed bid=8: file 'C:\servicebot_m\templates_docs\work_order_template.docx' is not a Word file, content type is 'application/vnd.openxmlformats-officedocument.themeManager+xml'
+Traceback (most recent call last):
+  File "c:\servicebot_m\webapp\work_orders.py", line 539, in generate_work_order
+    return _generate_from_template(bid, b, ctx, out_path)
+  File "c:\servicebot_m\webapp\work_orders.py", line 407, in _generate_from_template
+    doc = Document(str(CUSTOM_TEMPLATE))
+  File "C:\Users\orang\AppData\Local\Programs\Python\Python314\Lib\site-packages\docx\api.py", line 30, in Document
+    raise ValueError(tmpl % (docx, document_part.content_type))
+ValueError: file 'C:\servicebot_m\templates_docs\work_order_template.docx' is not a Word file, content type is 'application/vnd.openxmlformats-officedocument.themeManager+xml'
+[2026-11-17 17:48:01] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 17:48:01] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 17:48:01] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 17:48:01] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 17:48:01] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 17:48:01] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 17:48:02] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 18:08:00] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 18:08:00] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 18:08:00] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 18:08:00] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 18:08:00] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 18:08:00] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 18:08:01] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 18:13:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 18:13:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 18:13:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 18:13:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 18:13:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 18:13:43] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 18:13:43] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 18:19:14] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 18:19:14] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 18:19:14] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 18:19:14] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 18:19:14] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 18:19:14] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 18:19:15] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 18:27:03] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 18:27:03] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 18:27:03] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 18:27:03] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 18:27:03] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 18:27:03] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 18:27:05] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 18:32:26] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-17 18:33:52] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-17 18:34:14] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-17 18:34:46] [ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000001944D39B4D0>
+[2026-11-17 18:34:48] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 18:34:48] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 18:34:48] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 18:34:48] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 18:34:48] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 18:34:48] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 18:34:49] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 18:37:48] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 18:37:48] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 18:37:48] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 18:37:48] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 18:37:48] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 18:37:48] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 18:37:49] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 18:41:28] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 18:41:28] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 18:41:28] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 18:41:28] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 18:41:28] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 18:41:28] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 18:41:29] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 18:46:23] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 18:46:23] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 18:46:23] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 18:46:23] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 18:46:23] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 18:46:23] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 18:46:24] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 18:49:23] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 18:49:23] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 18:49:23] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 18:49:23] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 18:49:23] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 18:49:23] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 18:49:25] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-17 18:55:29] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-17 18:55:29] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-17 18:55:29] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-17 18:55:29] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-17 18:55:29] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-17 18:55:29] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-17 18:55:30] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-18 12:14:49] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-18 12:14:49] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-18 12:14:49] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-18 12:14:49] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-18 12:14:49] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-18 12:14:49] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-18 12:14:51] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-18 12:50:25] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-18 12:50:25] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-18 12:50:25] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-18 12:50:25] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-18 12:50:25] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-18 12:50:25] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-18 12:50:26] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-18 12:53:47] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-18 12:53:47] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-18 12:53:47] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-18 12:53:47] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-18 12:53:47] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-18 12:53:47] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-18 12:53:48] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-18 13:37:02] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-18 13:37:02] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-18 13:37:02] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-18 13:37:02] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-18 13:37:02] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-18 13:37:02] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-18 13:37:04] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-18 14:40:52] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-18 14:40:52] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-18 14:40:53] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-18 14:40:53] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-18 14:40:53] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-18 14:40:53] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-18 14:40:58] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-18 14:55:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-18 14:55:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-18 14:55:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-18 14:55:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-18 14:55:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-18 14:55:37] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-18 14:55:40] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-18 14:57:37] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-18 14:59:53] [ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x0000027DA0C93380>
+[2026-11-18 15:02:30] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-18 15:02:30] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-18 15:02:30] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-18 15:02:30] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-18 15:02:30] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-18 15:02:30] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-18 15:02:31] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-18 15:07:23] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-18 15:07:23] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-18 15:07:23] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-18 15:07:23] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-18 15:07:23] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-18 15:07:23] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-18 15:07:25] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-18 16:19:21] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-18 16:19:21] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-18 16:19:21] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-18 16:19:21] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-18 16:19:21] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-18 16:19:21] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-18 16:19:24] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-18 16:46:55] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-18 16:46:55] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-18 16:46:55] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-18 16:46:55] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-18 16:46:55] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-18 16:46:55] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-18 16:46:58] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-18 17:06:11] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-18 17:06:11] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-18 17:06:11] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-18 17:06:11] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-18 17:06:11] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-18 17:06:11] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-18 17:06:12] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-18 17:36:57] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-18 17:37:24] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-18 17:37:56] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-18 17:38:35] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-18 17:39:08] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-18 17:39:50] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-18 17:39:54] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-18 18:04:05] [ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x0000022C8A9BA270>
+[2026-11-18 18:17:39] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-18 18:17:39] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-18 18:17:39] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-18 18:17:39] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-18 18:17:39] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-18 18:17:39] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-18 18:17:40] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-18 18:19:20] [ERROR] root: offline booking create failed: 19 values for 20 columns
+Traceback (most recent call last):
+  File "c:\servicebot_m\webapp\server.py", line 375, in offline_booking_create
+    bid = bookings_repo.create_offline_booking(
+        phone=phone, full_name=full_name, vehicle_type=vehicle_type,
+    ...<3 lines>...
+        vehicle_year=vehicle_year,
+    )
+  File "c:\servicebot_m\core\infrastructure\adapters\legacy_sync_bootstrap.py", line 278, in wrapper
+    result = func(*args, **kwargs)
+  File "c:\servicebot_m\db\bookings.py", line 29, in create_offline_booking
+    cur = c.execute("""INSERT INTO bookings
+        (user_id, phone, full_name, vehicle_type, vehicle_model, vehicle_year, vin, engine_no, payment_form,
+    ...<6 lines>...
+                     manager_comment, master_id, master_name, int(is_warranty or 0),
+                     datetime.now().isoformat()))
+sqlite3.OperationalError: 19 values for 20 columns
+[2026-11-18 18:33:52] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-18 18:33:52] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-18 18:33:52] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-18 18:33:52] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-18 18:33:52] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-18 18:33:52] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-18 18:33:54] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-19 09:13:44] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-19 09:13:44] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-19 09:13:44] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-19 09:13:44] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-19 09:13:44] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-19 09:13:44] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-19 09:13:48] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-19 09:14:48] [INFO] core.infrastructure.adapters.legacy_sync_hook: [legacy_sync_hook] OrderSyncService инициализирован
+[2026-11-19 09:16:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-19 09:16:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-19 09:16:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-19 09:16:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-19 09:16:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-19 09:16:43] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-19 09:16:44] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-19 09:17:19] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-19 09:17:19] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-19 09:17:19] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-19 09:17:19] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-19 09:17:19] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-19 09:17:19] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-19 09:17:20] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-19 11:33:05] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-19 11:33:05] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-19 11:33:05] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-19 11:33:05] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-19 11:33:05] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-19 11:33:05] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-19 11:33:16] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-19 11:33:16] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-19 11:33:16] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-19 11:33:16] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-19 11:33:16] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-19 11:33:16] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-19 12:10:18] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-19 12:10:18] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-19 12:10:18] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-19 12:10:18] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-19 12:10:18] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-19 12:10:18] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-19 12:10:19] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-19 12:53:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-19 12:53:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-19 12:53:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-19 12:53:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-19 12:53:43] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-19 12:53:43] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-19 12:53:44] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-19 12:58:59] [INFO] core.infrastructure.adapters.legacy_sync_hook: [legacy_sync_hook] OrderSyncService инициализирован
+[2026-11-19 18:35:59] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-19 18:35:59] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-19 18:35:59] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-19 18:35:59] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-19 18:35:59] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-19 18:35:59] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-19 18:36:01] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-19 18:37:02] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-19 18:37:02] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-19 18:37:02] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-19 18:37:02] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-19 18:37:02] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-19 18:37:02] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-19 18:37:04] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-19 18:37:20] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-19 18:37:20] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-19 18:37:20] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-19 18:37:20] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-19 18:37:20] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-19 18:37:20] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-19 18:37:21] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-19 18:37:25] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-19 18:37:25] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-19 18:37:25] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-19 18:37:25] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-19 18:37:25] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-19 18:37:25] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-19 18:37:27] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-19 18:37:53] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-19 18:37:53] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-19 18:37:53] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-19 18:37:53] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-19 18:37:53] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-19 18:37:53] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-19 18:37:54] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-19 18:38:26] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-19 18:38:26] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-19 18:38:26] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-19 18:38:26] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-19 18:38:26] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-19 18:38:26] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-19 18:38:28] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-19 18:41:18] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-19 18:41:18] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-19 18:41:18] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-19 18:41:18] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-19 18:41:18] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-19 18:41:18] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-19 18:41:19] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-19 18:44:32] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-19 18:44:32] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-19 18:44:32] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-19 18:44:32] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-19 18:44:32] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-19 18:44:32] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-19 18:44:34] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-19 18:47:44] [ERROR] root: offline booking create failed: 21 values for 20 columns
+Traceback (most recent call last):
+  File "c:\servicebot_m\webapp\server.py", line 383, in offline_booking_create
+    bid = bookings_repo.create_offline_booking(
+        phone=phone, full_name=full_name, vehicle_type=vehicle_type,
+    ...<3 lines>...
+        vehicle_year=vehicle_year,
+    )
+  File "c:\servicebot_m\core\infrastructure\adapters\legacy_sync_bootstrap.py", line 278, in wrapper
+    result = func(*args, **kwargs)
+  File "c:\servicebot_m\db\bookings.py", line 63, in create_offline_booking
+    cur = c.execute("""INSERT INTO bookings
+        (user_id, phone, full_name, vehicle_type, vehicle_model, vehicle_year, vin, engine_no, payment_form,
+    ...<6 lines>...
+                     manager_comment, master_id, master_name, int(is_warranty or 0),
+                     datetime.now().isoformat()))
+sqlite3.OperationalError: 21 values for 20 columns
+[2026-11-19 18:49:32] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-19 18:50:16] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-19 18:52:39] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-19 18:53:05] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-19 18:57:42] [ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000002000D423380>
+[2026-11-19 18:57:45] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-19 18:57:45] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-19 18:57:45] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-19 18:57:45] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-19 18:57:45] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-19 18:57:45] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-19 18:57:47] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-19 18:58:28] [INFO] core.infrastructure.adapters.legacy_sync_hook: [legacy_sync_hook] OrderSyncService инициализирован
+[2026-11-20 09:35:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-20 09:35:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-20 09:35:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-20 09:35:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-20 09:35:37] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-20 09:35:37] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-20 09:35:40] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-20 17:46:36] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-20 17:46:36] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-20 17:46:36] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-20 17:46:36] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-20 17:46:36] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-20 17:46:36] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-20 17:46:40] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-29 11:05:06] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-29 11:05:06] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-29 11:05:06] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-29 11:05:06] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-29 11:05:06] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-29 11:05:06] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-29 11:05:08] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-29 12:01:06] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-29 12:01:06] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-29 12:01:06] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-29 12:01:06] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-29 12:01:06] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-29 12:01:06] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-29 12:01:08] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-29 12:02:38] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-29 12:02:38] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-29 12:02:38] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-29 12:02:38] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-29 12:02:38] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-29 12:02:38] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-29 12:02:39] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-29 12:05:34] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-29 12:05:34] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-29 12:05:34] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-29 12:05:34] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-29 12:05:34] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-29 12:05:34] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-29 12:05:35] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-29 12:08:02] [INFO] core.infrastructure.adapters.legacy_sync_hook: [legacy_sync_hook] OrderSyncService инициализирован
+[2026-11-29 12:18:10] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-29 12:18:10] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-29 12:18:10] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-29 12:18:10] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-29 12:18:10] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-29 12:18:10] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-29 12:18:12] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-29 12:23:35] [INFO] api.max_api: OK message → chat 507558492
+[2026-11-29 12:26:52] [ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000001EAA0240590>
+[2026-11-29 12:28:15] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-29 12:28:15] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-29 12:28:15] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-29 12:28:15] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-29 12:28:15] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-29 12:28:15] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-29 12:28:15] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-29 12:33:09] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-29 12:33:09] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-29 12:33:09] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-29 12:33:09] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-29 12:33:09] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-29 12:33:09] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-29 12:33:10] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-29 12:35:49] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_booking
+[2026-11-29 12:35:49] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.create_offline_booking
+[2026-11-29 12:35:49] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_status
+[2026-11-29 12:35:49] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.complete_booking
+[2026-11-29 12:35:49] [INFO] core.infrastructure.adapters.legacy_sync_bootstrap: [legacy_sync_bootstrap] обёртка установлена: db.bookings.set_master
+[2026-11-29 12:35:49] [INFO] webapp: [core-sync] Legacy sync bootstrap успешно установлен для db.bookings
+[2026-11-29 12:35:49] [INFO] webapp.server: [webapp] БД инициализирована
+[2026-11-29 12:36:13] [INFO] api.max_api: OK message → chat 507558492

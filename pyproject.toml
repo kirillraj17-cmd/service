@@ -1,0 +1,56 @@
+[project]
+name = "servicebot"
+version = "1.0.0"
+description = "Telegram bot for BorodaService service center (MAX messenger)"
+requires-python = ">=3.10"
+dependencies = [
+    "aiohttp>=3.9",
+    "openpyxl>=3.1",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.9",
+    "itsdangerous>=2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.8",
+    "mypy>=1.11",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "N", "S", "C4", "UP", "PIE", "PERF", "RUF", "TRY"]
+ignore = ["E501", "B008"]
+unfixable = ["F401"]
+
+[tool.ruff.lint.flake8-type-checking]
+strict = true
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.isort]
+known-first-party = ["api", "db", "handlers", "infra", "keyboards", "middlewares", "services", "utils", "webapp", "core"]
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = false
+disallow_any_generics = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["test_*.py"]
