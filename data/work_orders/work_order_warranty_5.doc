@@ -1,0 +1,416 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=utf-8"/>
+<TITLE></TITLE>
+<STYLE TYPE="text/css">
+body { background: #ffffff; margin: 0; font-family: Times New Roman; font-size: 12pt; font-style: normal; }
+tr.R0{ font-family: Times New Roman; font-size: 12pt; font-style: normal; height: 25px; }
+tr.R0 td.R0C0{ font-family: Times New Roman; font-size: 14pt; font-style: normal; font-weight: bold; text-align: left; }
+tr.R1{ height: 21px; }
+tr.R1 td.R24C0{ font-family: Times New Roman; font-size: 12pt; font-style: normal; font-weight: bold; text-align: right; }
+tr.R1 td.R29C0{ text-align: left; }
+tr.R1 td.R31C1{ text-align: left; border-bottom: #000000 1px solid; }
+tr.R1 td.R32C1{ font-family: Times New Roman; font-size: 12pt; font-style: normal; font-weight: bold; text-align: left; border-bottom: #000000 1px solid; }
+tr.R1 td.R34C2{ font-family: Times New Roman; font-size: 7pt; font-style: normal; text-align: center; vertical-align: top; }
+tr.R1 td.R42C0{ font-family: Times New Roman; font-size: 12pt; font-style: normal; text-align: left; }
+tr.R1 td.R4C0{ font-family: Times New Roman; font-size: 12pt; font-style: normal; font-weight: bold; text-align: left; }
+tr.R17{ height: 41px; }
+tr.R17 td.R17C0{ text-align: left; border-left: #000000 1px solid; border-top: #000000 1px solid; border-bottom: #000000 1px solid; border-right: #000000 1px solid; }
+tr.R17 td.R17C4{ text-align: right; border-left: #000000 1px solid; border-top: #000000 1px solid; border-bottom: #000000 1px solid; border-right: #000000 1px solid; }
+tr.R2{ font-family: Times New Roman; font-size: 12pt; font-style: normal; height: 81px; }
+tr.R2 td.R2C0{ font-family: Times New Roman; font-size: 12pt; font-style: normal; font-weight: bold; text-align: left; vertical-align: top; }
+tr.R2 td.R2C1{ font-family: Times New Roman; font-size: 12pt; font-style: normal; font-weight: bold; text-align: left; }
+tr.R3{ height: 21px; }
+tr.R3 td.R10C0{ font-family: Times New Roman; font-size: 12pt; font-style: normal; font-weight: bold; text-align: center; border-left: #000000 2px solid; border-top: #000000 2px solid; border-bottom: #000000 2px solid; border-right: #000000 2px solid; }
+tr.R3 td.R11C0{ text-align: left; border-left: #000000 1px solid; border-top: #000000 1px solid; border-bottom: #000000 1px solid; border-right: #000000 1px solid; }
+tr.R3 td.R11C4{ text-align: right; border-left: #000000 1px solid; border-top: #000000 1px solid; border-bottom: #000000 1px solid; border-right: #000000 1px solid; }
+tr.R3 td.R13C5{ font-family: Times New Roman; font-size: 12pt; font-style: normal; font-weight: bold; text-align: right; }
+tr.R3 td.R13C7{ font-family: Times New Roman; font-size: 12pt; font-style: normal; font-weight: bold; text-align: right; border-left: #000000 1px solid; border-top: #000000 1px solid; border-bottom: #000000 1px solid; border-right: #000000 1px solid; }
+tr.R3 td.R22C0{ text-align: left; }
+tr.R3 td.R22C4{ text-align: right; }
+tr.R3 td.R3C0{ font-family: Times New Roman; font-size: 12pt; font-style: normal; font-weight: bold; text-align: left; vertical-align: top; }
+tr.R3 td.R3C1{ font-family: Times New Roman; font-size: 12pt; font-style: normal; font-weight: bold; text-align: left; }
+tr.R3 td.R9C0{ font-family: Times New Roman; font-size: 12pt; font-style: normal; font-weight: bold; text-align: center; }
+table {table-layout: fixed; padding: 0; padding-left: 2px; vertical-align:bottom; border-collapse:collapse;width: 100%; font-family: Times New Roman; font-size: 12pt; font-style: normal; }
+td { padding: 0; padding-left: 2px; overflow:hidden; vertical-align: bottom;}
+</STYLE>
+</HEAD>
+<BODY STYLE="background: #ffffff; margin: 0; font-family: Times New Roman; font-size: 12pt; font-style: normal; ">
+<TABLE style="width:100%; height:0px; " CELLSPACING=0><TR CLASS=R0>
+<TD CLASS="R0C0" COLSPAN=9>Заказ-наряд по гарантии № 5 от 15.09.2026</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R1>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R2>
+<TD CLASS="R2C0">Исполнитель:</TD>
+<TD CLASS="R2C1" COLSPAN=8>ИП Усов Евгений Викторович, ИНН 482413539978, тел.: +79997872032, orangemoto@mail.ru, 398004, Липецкая обл, Липецк г, А.Г. Стаханова ул, дом 45, квартира 158, 398055, Липецкая обл, Липецк г, Московская ул, дом 79, корпус В</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R3>
+<TD CLASS="R3C0">Заказчик:</TD>
+<TD CLASS="R3C1" COLSPAN=8>Рощупкин Андрей Николаевич, тел.: +79513006895</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R3>
+<TD CLASS="R3C1" COLSPAN=4>Марка, модель:Квадроцикл (CFMOTO CFORCE 800New)</TD>
+<TD CLASS="R3C1" COLSPAN=5>Гос.номер:VIN: -; № двигателя: -</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R3>
+<TD CLASS="R3C1" COLSPAN=4>Дата начала ремонта:15.09.2026</TD>
+<TD CLASS="R3C1" COLSPAN=5>Дата окончания ремонта:15.09.2026</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD CLASS="R4C0"><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R3>
+<TD CLASS="R9C0" COLSPAN=9>Наименование работ, услуг</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R3>
+<TD CLASS="R10C0" COLSPAN=4>Наименование работ, услуг</TD>
+<TD CLASS="R10C0">Кол-во</TD>
+<TD CLASS="R10C0">Ед. изм.</TD>
+<TD CLASS="R10C0">Цена, н/ч</TD>
+<TD CLASS="R10C0" COLSPAN=2>Сумма</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R3>
+<TD CLASS="R11C0" COLSPAN=4>Техническое обслуживание </TD>
+<TD CLASS="R11C4">3,4</TD>
+<TD CLASS="R11C0">н/час</TD>
+<TD CLASS="R11C4">3 000,00</TD>
+<TD CLASS="R11C4" COLSPAN=2>8 670,00</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R3>
+<TD CLASS="R11C0" COLSPAN=4>Электротехнические работы</TD>
+<TD CLASS="R11C4">0,334</TD>
+<TD CLASS="R11C0">н/час</TD>
+<TD CLASS="R11C4">3 000,00</TD>
+<TD CLASS="R11C4" COLSPAN=2>850,00</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R3>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD CLASS="R13C5" COLSPAN=2>Итого сумма:</TD>
+<TD CLASS="R13C7" COLSPAN=2>9 520,00</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R3>
+<TD CLASS="R9C0"><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R3>
+<TD CLASS="R9C0" COLSPAN=9>Расходные материалы к заказу-наряду</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R3>
+<TD CLASS="R10C0" COLSPAN=4>Запасные части и материалы</TD>
+<TD CLASS="R10C0">Кол-во</TD>
+<TD CLASS="R10C0">Ед. изм.</TD>
+<TD CLASS="R10C0">Стоимость</TD>
+<TD CLASS="R10C0" COLSPAN=2>Сумма</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R17>
+<TD CLASS="R17C0" COLSPAN=4>колодки тормозные передние (5HYV-0811A0)</TD>
+<TD CLASS="R17C4">1</TD>
+<TD CLASS="R17C0">шт</TD>
+<TD CLASS="R17C4">4 924,00</TD>
+<TD CLASS="R17C4" COLSPAN=2>4 924,00</TD>
+<TD>&nbsp;</TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R17>
+<TD CLASS="R17C0" COLSPAN=4>колодки тормозные передние (5HYV-0811A0)</TD>
+<TD CLASS="R17C4">1</TD>
+<TD CLASS="R17C0">шт</TD>
+<TD CLASS="R17C4">4 924,00</TD>
+<TD CLASS="R17C4" COLSPAN=2>4 924,00</TD>
+<TD>&nbsp;</TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R17>
+<TD CLASS="R17C0" COLSPAN=4>колодки тормозные задние (5ASV-0813A0)</TD>
+<TD CLASS="R17C4">1</TD>
+<TD CLASS="R17C0">шт</TD>
+<TD CLASS="R17C4">4 530,00</TD>
+<TD CLASS="R17C4" COLSPAN=2>4 530,00</TD>
+<TD>&nbsp;</TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R17>
+<TD CLASS="R17C0" COLSPAN=4>колодки тормозные задние (5ASV-0813A0)</TD>
+<TD CLASS="R17C4">1</TD>
+<TD CLASS="R17C0">шт</TD>
+<TD CLASS="R17C4">4 530,00</TD>
+<TD CLASS="R17C4" COLSPAN=2>4 530,00</TD>
+<TD>&nbsp;</TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R3>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD CLASS="R13C5" COLSPAN=2>Итого сумма:</TD>
+<TD CLASS="R13C7" COLSPAN=2>18 908,00</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R3>
+<TD CLASS="R22C0" COLSPAN=4><SPAN></SPAN></TD>
+<TD CLASS="R22C4"><SPAN></SPAN></TD>
+<TD CLASS="R22C0"><SPAN></SPAN></TD>
+<TD CLASS="R22C4"><SPAN></SPAN></TD>
+<TD CLASS="R22C4" COLSPAN=2><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R1>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R24C0" COLSPAN=7>Общая стоимость ремонтных работ:</TD>
+<TD CLASS="R24C0" COLSPAN=2>28 400,00</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R24C0" COLSPAN=7>Общая стоимость запасных частей:</TD>
+<TD CLASS="R24C0" COLSPAN=2>18 908,00</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R24C0" COLSPAN=7>НДС:</TD>
+<TD CLASS="R24C0" COLSPAN=2>8 530,95</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R24C0" COLSPAN=7>Общая стоимость ремонта с НДС:</TD>
+<TD CLASS="R24C0" COLSPAN=2>47 308,00</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R1>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R29C0" COLSPAN=9>Всего оказано услуг на сумму 47 308 руб.</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R29C0" COLSPAN=9>Сорок семь тысяч триста восемь рублей 00 копеек</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R1>
+<TD><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R4C0">Исполнитель:</TD>
+<TD CLASS="R32C1"><SPAN></SPAN></TD>
+<TD CLASS="R32C1"><SPAN></SPAN></TD>
+<TD CLASS="R32C1"><SPAN></SPAN></TD>
+<TD CLASS="R4C0" COLSPAN=2>Заказчик:</TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R4C0" COLSPAN=2>Начальник смены:</TD>
+<TD CLASS="R32C1"><SPAN></SPAN></TD>
+<TD CLASS="R32C1"><SPAN></SPAN></TD>
+<TD CLASS="R4C0" COLSPAN=2>Мастер по приемке:</TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R1>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD CLASS="R34C2" COLSPAN=2>(подпись)</TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R29C0" COLSPAN=5>Претензий к объему и качеству услуг не имею:</TD>
+<TD CLASS="R29C0" COLSPAN=4>_____________________/_______________</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R1>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD CLASS="R34C2" COLSPAN=2>(подпись)</TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R1>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R29C0" COLSPAN=3>Примечания (рекомендации):</TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD CLASS="R31C1"><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R1>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R42C0" COLSPAN=9>Дополнительные условия:</TD>
+<TD><SPAN></SPAN></TD>
+<TD></TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R31C1" COLSPAN=9><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R31C1" COLSPAN=9><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R31C1" COLSPAN=9><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD>&nbsp;</TD>
+</TR><TR CLASS=R1>
+<TD CLASS="R4C0" COLSPAN=9><SPAN></SPAN></TD>
+<TD><SPAN></SPAN></TD>
+<TD>&nbsp;</TD>
+</TR></TABLE>
+</BODY>
+</HTML>
